@@ -1,0 +1,32 @@
+\section{Riesgos redactados como eventos de educción}
+Los riesgos siguientes describen una situación observada o declarada en la
+toma de requisitos y la decisión aún necesaria. No son riesgos genéricos de
+programación. Su consecuencia se expresa sobre la validez del requisito.
+
+{\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{L{1.2cm} L{2.1cm} L{6.5cm} L{5.2cm}}
+\caption{Eventos de riesgo en la elicitación y preguntas de cierre.}\label{tab:riesgos-educcion}\\
+\toprule
+\textbf{ID} & \textbf{Evento y fuente} & \textbf{Redacción del evento de riesgo} & \textbf{Consecuencia y validación} \\
+\midrule\endfirsthead
+\toprule
+\textbf{ID} & \textbf{Evento y fuente} & \textbf{Redacción del evento de riesgo} & \textbf{Consecuencia y validación} \\
+\midrule\endhead
+\bottomrule\endfoot
+RE-01 & EV-PRE-01\newline E-PRE-05 & Jerry dice que se prorrateen las \emph{ventas} y, en la misma solicitud, explica compras semanales. La aclaración posterior de F-02 habla de repartir compras; queda una contradicción entre formulaciones. & Si se interpreta literalmente la primera frase, RF-P10/11/13 alterarían los ingresos. Confirmar con Jerry el objeto del reparto y registrar su respuesta. \\
+RE-02 & EV-PRE-01 y EV-ENT-02\newline E-PRE-05; E-ENT2-14 & La propuesta inicial menciona lunes a viernes, pero Jerry después pide días hábiles y excluye jornadas no trabajadas. & Un divisor fijo de cinco haría incorrectas las cuotas en feriados. Aprobar el calendario y un caso con cuatro jornadas antes de validar RF-P11. \\
+RE-03 & EV-PRE-01\newline E-PRE-02/04/05 & Jerry solicita costo directo por producto y, además, reparto de compras semanales, sin definir si ambos representan el mismo consumo. & RF-P13 podría descontar dos veces un costo. Elegir con Jerry y contador una sola base de imputación y un ejemplo conciliado. \\
+RE-04 & EV-PRE-01 y EV-ENT-02\newline E-PRE-07/10/14; E-ENT2-17/20 & La plantilla verbal llama BAI a un subtotal y después descuenta intereses; también se solicita NIIF 18 sin una plantilla contable aprobada para el negocio. & RF-P15 puede mostrar subtotales con nombres o clasificación erróneos. Solicitar al contador modelo mensual y aprobación expresa de Jerry. \\
+RE-05 & EV-PRE-01 y EV-ENT-02\newline E-PRE-08; E-ENT2-18/19 & Se piden impuestos según ventas, pero no consta régimen, base, tasa ni vigencia; Jerry prevé cambios autorizados. & RF-P16 no puede calcularse con una tasa supuesta. Obtener del contador reglas y casos de prueba; Jerry aprueba activación y vigencia. \\
+RE-06 & EV-ENT-02\newline E-ENT2-09/24 & Jerry distingue borrar antes de procesar y corregir después de vender; acepta nota autorizada en periodos cerrados, sin precisar tipo de documento ni periodo del efecto. & RF-P01/20 pueden tratar una venta confirmada como borrador o reescribir un cierre. Acordar estados, autorización y ejemplo de ajuste. \\
+RE-07 & EV-ENT-02\newline E-ENT2-01/03 & Jerry necesita consulta desde casa y nombra dueño, contador, administrador y a veces chef, pero no define qué puede ver o cambiar cada rol. & RF-P19 y RNF-P01 quedan ambiguos. Validar con Jerry una matriz de permisos por función y ubicación. \\
+RE-08 & EV-ENT-02\newline E-ENT2-11 & Jerry espera que un producto agotado deje de ofrecerse, pero no se identifica quién actualiza disponibilidad ni si proviene de stock o aviso manual. & RF-P05 puede bloquear ventas válidas o aceptar productos agotados. Confirmar origen del estado, responsable y momento de actualización. \\
+RE-09 & EV-PRE-01 y EV-ENT-02\newline E-PRE-11/13; E-ENT2-22/27 & Jerry solicita sustento de gastos y comenta expectativas sobre SUNAT, mientras la emisión de comprobantes se describe fuera del sistema. & RF-P17 podría confundirse con emisión o integración no aprobada. Confirmar que el alcance actual es vincular y buscar archivos existentes. \\
+RE-10 & EV-OBS-01\newline E-OBS-03/05 & La observación registra espera de cocina y propone una interfaz ágil, pero no mide por separado captura, comunicación y cocción. & RNF-P07 no tiene umbral respaldado. Medir las tres etapas y acordar qué demora es atribuible al sistema. \\
+\end{longtable}}
+
+\paragraph{Decisiones pendientes.} La prioridad, los autores individuales,
+las reglas contables y tributarias, los permisos, el calendario y los
+umbrales no se consideran aprobados por aparecer aquí. El equipo deberá
+registrar la respuesta de Jerry y del contador donde corresponda, con fecha
+y referencia al evento, antes de fijar una línea base.

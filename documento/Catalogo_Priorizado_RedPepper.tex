@@ -4,12 +4,7 @@
 \hypersetup{pdftitle={Catálogo priorizado de requisitos de RedPepper},
   pdfsubject={Requisitos candidatos y riesgos de educción}}
 
-\newcommand{\autPre}{Gabriel Pajuelo; Armando Enriquez}
-\newcommand{\autObs}{Victor Lupinta; José Choquehuanca}
-\newcommand{\autEntUno}{Jose Chino; Victor Lupinta}
-\newcommand{\autEntDos}{Gabriel Pajuelo; Armando Enriquez; José Choquehuanca}
-\newcommand{\resp}[2]{\textbf{Actor:} #1\newline\textbf{Autores:} #2}
-\newcommand{\base}[2]{\textbf{Base:} #1\newline\textbf{Verificación:} #2}
+\input{catalogo/estilo}
 
 \begin{document}
 \begin{center}
@@ -38,94 +33,7 @@ eventos de educción y a las aclaraciones citadas en cada fila. La columna
 \emph{Verificación} propone una prueba observable y señala las decisiones
 que todavía necesitan validación.
 
-\section{Requisitos funcionales seleccionados}
-{\footnotesize\setlength{\tabcolsep}{3pt}
-\begin{longtable}{L{1.45cm} L{3.45cm} L{5.2cm} L{4.95cm}}
-\caption{Veinte requisitos funcionales priorizados y trazables.}\label{tab:rf-priorizados}\\
-\toprule
-\textbf{ID} & \textbf{Actor y autores propuestos} & \textbf{Requisito explicado} & \textbf{Educción y verificación} \\
-\midrule\endfirsthead
-\toprule
-\textbf{ID} & \textbf{Actor y autores propuestos} & \textbf{Requisito explicado} & \textbf{Educción y verificación} \\
-\midrule\endhead
-\bottomrule\endfoot
-RF-P01\newline P1 & \resp{Caja}{\autEntUno} & El sistema deberá permitir armar y corregir un pedido antes de confirmarlo. La confirmación separa un borrador de una venta registrada. & \base{E-ENT2-06/09; E-OBS-04.}{Agregar y corregir ítems en un borrador; confirmar una sola vez y comprobar que la venta conserva el detalle.} \\
-RF-P02\newline P1 & \resp{Caja; cocina}{\autObs} & Al confirmar un pedido, el sistema deberá emitir una comanda con identificador, productos, cantidades y adicionales para cocina. & \base{E-ENT2-06; E-OBS-02/04.}{Comparar el pedido confirmado con la comanda y comprobar que ambos comparten identificador.} \\
-RF-P03\newline P1 & \resp{Caja; dueño (Jerry)}{\autPre} & El sistema deberá registrar cada venta confirmada con fecha de jornada, canal, productos e importe efectivamente cobrado. Esto permite conservar ventas reales de mostrador y otros pedidos admitidos. & \base{E-PRE-01; E-ENT2-28.}{Registrar ventas de dos canales y verificar importes y canal en el historial y el consolidado.} \\
-RF-P04\newline P1 & \resp{Administrador; dueño (Jerry)}{\autPre} & El sistema deberá permitir mantener la carta con producto, categoría, precio y vigencia, sin cambiar el precio histórico de ventas anteriores. & \base{E-PRE-12; E-ENT2-08/15.}{Cambiar un precio y comprobar que la carta usa el nuevo valor mientras la venta previa conserva el cobrado.} \\
-RF-P05\newline P1 & \resp{Caja; administrador}{\autEntDos} & El sistema deberá identificar productos agotados e impedir su confirmación en un nuevo pedido según la disponibilidad registrada. & \base{E-ENT2-11.}{Marcar un producto agotado y verificar que no se confirma; acordar quién actualiza la disponibilidad.} \\
-RF-P06\newline P2 & \resp{Dueño (Jerry); administrador}{\autEntDos} & El sistema deberá permitir buscar ventas históricas por jornada y producto, conservando el identificador del producto aunque cambie su nombre o precio. & \base{E-ENT2-08/10.}{Buscar una venta anterior por fecha y producto después de modificar la carta.} \\
-RF-P07\newline P1 & \resp{Caja; dueño (Jerry)}{\autEntDos} & El sistema deberá permitir configurar inicio y fin de la jornada y mostrar en el cierre solo las ventas confirmadas incluidas en ese intervalo. & \base{E-PRE-03; E-ENT2-05/07.}{Cambiar el horario de corte y conciliar el total con un conjunto conocido de ventas; validar el tratamiento de devoluciones.} \\
-RF-P08\newline P2 & \resp{Dueño (Jerry)}{\autEntDos} & El sistema deberá ofrecer resúmenes de ventas diarios, semanales y mensuales con acceso al detalle que compone cada total. & \base{E-ENT2-07/21.}{Comparar cada resumen con las ventas confirmadas del periodo seleccionado.} \\
-RF-P09\newline P1 & \resp{Administrador}{\autEntUno} & El sistema deberá registrar compras con proveedor, fecha, insumo, monto y comprobante cuando exista. El registro permitirá identificar el costo que se imputa al negocio. & \base{E-ENT1-04; E-PRE-11; E-ENT2-22.}{Guardar una compra y recuperar sus campos y comprobante desde el historial.} \\
-RF-P10\newline P1 & \resp{Administrador; dueño (Jerry)}{\autPre} & Antes de imputar una compra, el sistema deberá exigir que un usuario autorizado elija modalidad diaria o semanal, sin asignarla simultáneamente a ambas. & \base{E-PRE-05; E-ENT2-12/13.}{Registrar compras de ambas modalidades y comprobar que cada una se imputa solo según la elección.} \\
-RF-P11\newline P1 & \resp{Dueño (Jerry); contador}{\autEntDos} & Para una compra semanal, el sistema deberá repartir su monto entre las jornadas efectivamente laboradas del calendario aprobado, conservando el total. & \base{E-PRE-05; E-ENT2-14.}{Con S/500 y cuatro jornadas, comprobar S/125 por jornada y cero en el día no laborado; validar calendario con Jerry.} \\
-RF-P12\newline P1 & \resp{Administrador; contador}{\autEntDos} & El sistema deberá permitir corregir una compra de periodo abierto, registrar valor anterior, nuevo valor, motivo y usuario, y recalcular las cuotas afectadas. & \base{E-ENT2-16/24.}{Corregir una compra y comprobar que el historial conserva ambos importes y las cuotas suman el nuevo total.} \\
-RF-P13\newline P1 & \resp{Dueño (Jerry); contador}{\autPre} & El sistema deberá calcular el margen bruto diario a partir de ventas confirmadas y costos directos asignados a la misma jornada, conforme a una sola política de imputación aprobada. & \base{E-PRE-02/04/05.}{Conciliar un caso conocido; confirmar previamente si el costo procede de receta, costo unitario o compras para evitar duplicación.} \\
-RF-P14\newline P1 & \resp{Administrador; contador}{\autPre} & El sistema deberá registrar gastos indirectos con concepto, monto y mes al que corresponden para incorporarlos una sola vez al resultado mensual. & \base{E-PRE-06.}{Registrar un gasto y comprobar que aparece solo en el mes de imputación aprobado.} \\
-RF-P15\newline P1 & \resp{Dueño (Jerry); contador}{\autEntDos} & El sistema deberá generar un estado de resultados mensual con partidas, subtotales y sustento consultable según la plantilla aprobada por el contador y Jerry. & \base{E-PRE-07/09/10/14; E-ENT2-17/20/21.}{Comparar un mes de ejemplo con la plantilla validada; acordar nombres de subtotales antes de aprobar.} \\
-RF-P16\newline P1 & \resp{Contador; dueño (Jerry)}{\autEntDos} & El sistema deberá aplicar reglas tributarias versionadas por vigencia solo después de la propuesta del contador y autorización de Jerry. Si falta regla aprobada, deberá informarlo. & \base{E-PRE-08; E-ENT2-18/19.}{Impedir activación sin autorización y verificar la regla seleccionada antes y después de su fecha de efecto; régimen pendiente.} \\
-RF-P17\newline P1 & \resp{Contador; administrador}{\autEntDos} & El sistema deberá vincular un comprobante existente a un egreso y permitir localizarlo por fecha, concepto o proveedor desde el historial. & \base{E-PRE-11/13; E-ENT2-22/25.}{Adjuntar un PDF legible y recuperarlo desde el egreso correcto; definir formatos y tamaño permitidos.} \\
-RF-P18\newline P2 & \resp{Dueño (Jerry)}{\autEntUno} & El sistema deberá mostrar por producto cantidad e importe vendidos durante el periodo elegido e incluir productos activos sin ventas para apoyar decisiones de carta. & \base{E-PRE-12; E-ENT1-01.}{Conciliar ranking con ventas conocidas e incluir un producto con cantidad e importe cero.} \\
-RF-P19\newline P1 & \resp{Dueño (Jerry); contador; caja; cocina}{\autEntDos} & El sistema deberá conceder acceso a funciones y reportes según el rol autorizado, incluida la consulta de Jerry fuera del local. & \base{E-ENT2-01/02/03.}{Probar acceso permitido y denegado por rol; acordar la matriz detallada de permisos antes de validar.} \\
-RF-P20\newline P1 & \resp{Dueño (Jerry); contador}{\autEntDos} & El sistema deberá impedir edición directa de ventas de un periodo cerrado y permitir un ajuste vinculado a la venta original mediante autorización documentada. & \base{E-ENT2-09/24.}{Intentar editar una venta cerrada y comprobar rechazo; registrar ajuste autorizado y recuperar motivo, responsable y efecto.} \\
-\end{longtable}}
-
-\section{Requisitos no funcionales seleccionados}
-Los siguientes atributos describen calidad y restricciones de los flujos
-anteriores. Donde el evento no aporta una cifra, el umbral se deja para
-acuerdo explícito en vez de presentarlo como una decisión de Jerry.
-
-{\footnotesize\setlength{\tabcolsep}{3pt}
-\begin{longtable}{L{1.45cm} L{3.45cm} L{5.2cm} L{4.95cm}}
-\caption{Ocho requisitos no funcionales con métricas por validar.}\label{tab:rnf-priorizados}\\
-\toprule
-\textbf{ID} & \textbf{Actor y autores propuestos} & \textbf{Atributo explicado} & \textbf{Educción y verificación} \\
-\midrule\endfirsthead
-\toprule
-\textbf{ID} & \textbf{Actor y autores propuestos} & \textbf{Atributo explicado} & \textbf{Educción y verificación} \\
-\midrule\endhead
-\bottomrule\endfoot
-RNF-P01\newline P1 & \resp{Todos los roles}{\autEntDos} & \textbf{Control de acceso.} Cada operación sensible deberá comprobar el rol autenticado; una pantalla oculta por sí sola no constituye autorización. & \base{E-ENT2-03; RF-P19.}{Ejecutar una operación con un rol autorizado y otro no autorizado; matriz de permisos pendiente.} \\
-RNF-P02\newline P1 & \resp{Dueño (Jerry); contador}{\autEntDos} & \textbf{Trazabilidad.} Las correcciones de compra, cambios de precio, ajustes y aprobaciones deberán conservar responsable, momento, valor anterior y nuevo cuando aplique. & \base{E-ENT2-08/16/24; RF-P04/12/20.}{Consultar historial después de cada cambio y reconstruir qué cambió y quién lo autorizó.} \\
-RNF-P03\newline P1 & \resp{Dueño (Jerry); contador}{\autPre} & \textbf{Consistencia monetaria.} Los importes y cuotas deberán conservar el total original y usar una regla de redondeo única aprobada; no se fija aquí un tipo de dato de implementación. & \base{E-PRE-04/05/14; RF-P11/13/15.}{Probar repartos con residuo y conciliar suma de cuotas, ventas y resultado; acordar redondeo.} \\
-RNF-P04\newline P1 & \resp{Caja; cocina}{\autObs} & \textbf{Usabilidad operativa.} La selección de productos y adicionales en el equipo táctil deberá ser legible y permitir corregir un pedido antes de confirmar. El tamaño de controles se validará en el dispositivo real. & \base{E-OBS-05; E-ENT2-04/06; RF-P01/02.}{Realizar una tarea observada de toma de pedido sin selecciones involuntarias; tamaño y prueba pendientes.} \\
-RNF-P05\newline P2 & \resp{Dueño (Jerry)}{\autEntDos} & \textbf{Acceso remoto.} Los reportes autorizados deberán consultarse fuera del local con la misma integridad de datos que dentro; la arquitectura y el comportamiento sin red requieren decisión aparte. & \base{E-ENT2-01/02; RF-P08/19.}{Consultar el mismo periodo desde local y exterior; comparar resultados y acordar respuesta ante corte de red.} \\
-RNF-P06\newline P1 & \resp{Contador; administrador}{\autEntDos} & \textbf{Integridad documental.} Los comprobantes vinculados deberán recuperarse completos y legibles después de cualquier compresión; no se eliminará el vínculo con el egreso. & \base{E-ENT2-22/25; RF-P17.}{Abrir el comprobante tras guardarlo y compararlo con el original; umbral de compresión pendiente.} \\
-RNF-P07\newline P2 & \resp{Caja; dueño (Jerry)}{\autObs} & \textbf{Rendimiento.} La captura de pedido y la consulta del cierre no deberán añadir una demora operativa perceptible; la meta temporal se fijará tras medir el flujo y el dispositivo real. & \base{E-OBS-03/05; E-ENT2-05.}{Medir por separado captura, envío a cocina y preparación; aprobar el umbral con usuarios.} \\
-RNF-P08\newline P1 & \resp{Dueño (Jerry); contador}{\autEntDos} & \textbf{Integridad de periodos.} Un periodo cerrado deberá conservar sus ventas y resultados originales; todo ajuste posterior será trazable y no modificará silenciosamente el cierre. & \base{E-ENT2-09/24; RF-P20.}{Comparar el cierre antes y después de un ajuste autorizado y recuperar ambos estados.} \\
-\end{longtable}}
-
-\section{Riesgos redactados como eventos de educción}
-Los riesgos siguientes describen una situación observada o declarada en la
-toma de requisitos y la decisión aún necesaria. No son riesgos genéricos de
-programación. Su consecuencia se expresa sobre la validez del requisito.
-
-{\footnotesize\setlength{\tabcolsep}{3pt}
-\begin{longtable}{L{1.2cm} L{2.1cm} L{6.5cm} L{5.2cm}}
-\caption{Eventos de riesgo en la elicitación y preguntas de cierre.}\label{tab:riesgos-educcion}\\
-\toprule
-\textbf{ID} & \textbf{Evento y fuente} & \textbf{Redacción del evento de riesgo} & \textbf{Consecuencia y validación} \\
-\midrule\endfirsthead
-\toprule
-\textbf{ID} & \textbf{Evento y fuente} & \textbf{Redacción del evento de riesgo} & \textbf{Consecuencia y validación} \\
-\midrule\endhead
-\bottomrule\endfoot
-RE-01 & EV-PRE-01\newline E-PRE-05 & Jerry dice que se prorrateen las \emph{ventas} y, en la misma solicitud, explica compras semanales. La aclaración posterior de F-02 habla de repartir compras; queda una contradicción entre formulaciones. & Si se interpreta literalmente la primera frase, RF-P10/11/13 alterarían los ingresos. Confirmar con Jerry el objeto del reparto y registrar su respuesta. \\
-RE-02 & EV-PRE-01 y EV-ENT-02\newline E-PRE-05; E-ENT2-14 & La propuesta inicial menciona lunes a viernes, pero Jerry después pide días hábiles y excluye jornadas no trabajadas. & Un divisor fijo de cinco haría incorrectas las cuotas en feriados. Aprobar el calendario y un caso con cuatro jornadas antes de validar RF-P11. \\
-RE-03 & EV-PRE-01\newline E-PRE-02/04/05 & Jerry solicita costo directo por producto y, además, reparto de compras semanales, sin definir si ambos representan el mismo consumo. & RF-P13 podría descontar dos veces un costo. Elegir con Jerry y contador una sola base de imputación y un ejemplo conciliado. \\
-RE-04 & EV-PRE-01 y EV-ENT-02\newline E-PRE-07/10/14; E-ENT2-17/20 & La plantilla verbal llama BAI a un subtotal y después descuenta intereses; también se solicita NIIF 18 sin una plantilla contable aprobada para el negocio. & RF-P15 puede mostrar subtotales con nombres o clasificación erróneos. Solicitar al contador modelo mensual y aprobación expresa de Jerry. \\
-RE-05 & EV-PRE-01 y EV-ENT-02\newline E-PRE-08; E-ENT2-18/19 & Se piden impuestos según ventas, pero no consta régimen, base, tasa ni vigencia; Jerry prevé cambios autorizados. & RF-P16 no puede calcularse con una tasa supuesta. Obtener del contador reglas y casos de prueba; Jerry aprueba activación y vigencia. \\
-RE-06 & EV-ENT-02\newline E-ENT2-09/24 & Jerry distingue borrar antes de procesar y corregir después de vender; acepta nota autorizada en periodos cerrados, sin precisar tipo de documento ni periodo del efecto. & RF-P01/20 pueden tratar una venta confirmada como borrador o reescribir un cierre. Acordar estados, autorización y ejemplo de ajuste. \\
-RE-07 & EV-ENT-02\newline E-ENT2-01/03 & Jerry necesita consulta desde casa y nombra dueño, contador, administrador y a veces chef, pero no define qué puede ver o cambiar cada rol. & RF-P19 y RNF-P01 quedan ambiguos. Validar con Jerry una matriz de permisos por función y ubicación. \\
-RE-08 & EV-ENT-02\newline E-ENT2-11 & Jerry espera que un producto agotado deje de ofrecerse, pero no se identifica quién actualiza disponibilidad ni si proviene de stock o aviso manual. & RF-P05 puede bloquear ventas válidas o aceptar productos agotados. Confirmar origen del estado, responsable y momento de actualización. \\
-RE-09 & EV-PRE-01 y EV-ENT-02\newline E-PRE-11/13; E-ENT2-22/27 & Jerry solicita sustento de gastos y comenta expectativas sobre SUNAT, mientras la emisión de comprobantes se describe fuera del sistema. & RF-P17 podría confundirse con emisión o integración no aprobada. Confirmar que el alcance actual es vincular y buscar archivos existentes. \\
-RE-10 & EV-OBS-01\newline E-OBS-03/05 & La observación registra espera de cocina y propone una interfaz ágil, pero no mide por separado captura, comunicación y cocción. & RNF-P07 no tiene umbral respaldado. Medir las tres etapas y acordar qué demora es atribuible al sistema. \\
-\end{longtable}}
-
-\paragraph{Decisiones pendientes.} La prioridad, los autores individuales,
-las reglas contables y tributarias, los permisos, el calendario y los
-umbrales no se consideran aprobados por aparecer aquí. El equipo deberá
-registrar la respuesta de Jerry y del contador donde corresponda, con fecha
-y referencia al evento, antes de fijar una línea base.
+\input{catalogo/funcionales}
+\input{catalogo/no_funcionales}
+\input{catalogo/riesgos}
 \end{document}

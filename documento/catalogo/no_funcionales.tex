@@ -1,0 +1,25 @@
+\section{Requisitos no funcionales seleccionados}
+Los siguientes atributos describen calidad y restricciones de los flujos
+anteriores. Donde el evento no aporta una cifra, el umbral se deja para
+acuerdo explícito en vez de presentarlo como una decisión de Jerry.
+
+{\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{L{1.45cm} L{3.45cm} L{5.2cm} L{4.95cm}}
+\caption{Ocho requisitos no funcionales con métricas por validar.}\label{tab:rnf-priorizados}\\
+\toprule
+\textbf{ID} & \textbf{Actor y autores propuestos} & \textbf{Atributo explicado} & \textbf{Educción y verificación} \\
+\midrule\endfirsthead
+\toprule
+\textbf{ID} & \textbf{Actor y autores propuestos} & \textbf{Atributo explicado} & \textbf{Educción y verificación} \\
+\midrule\endhead
+\bottomrule\endfoot
+RNF-P01\newline P1 & \resp{Todos los roles}{\autEntDos} & \textbf{Control de acceso.} Cada operación sensible deberá comprobar el rol autenticado; una pantalla oculta por sí sola no constituye autorización. & \base{E-ENT2-03; RF-P19.}{Ejecutar una operación con un rol autorizado y otro no autorizado; matriz de permisos pendiente.} \\
+RNF-P02\newline P1 & \resp{Dueño (Jerry); contador}{\autEntDos} & \textbf{Trazabilidad.} Las correcciones de compra, cambios de precio, ajustes y aprobaciones deberán conservar responsable, momento, valor anterior y nuevo cuando aplique. & \base{E-ENT2-08/16/24; RF-P04/12/20.}{Consultar historial después de cada cambio y reconstruir qué cambió y quién lo autorizó.} \\
+RNF-P03\newline P1 & \resp{Dueño (Jerry); contador}{\autPre} & \textbf{Consistencia monetaria.} Los importes y cuotas deberán conservar el total original y usar una regla de redondeo única aprobada; no se fija aquí un tipo de dato de implementación. & \base{E-PRE-04/05/14; RF-P11/13/15.}{Probar repartos con residuo y conciliar suma de cuotas, ventas y resultado; acordar redondeo.} \\
+RNF-P04\newline P1 & \resp{Caja; cocina}{\autObs} & \textbf{Usabilidad operativa.} La selección de productos y adicionales en el equipo táctil deberá ser legible y permitir corregir un pedido antes de confirmar. El tamaño de controles se validará en el dispositivo real. & \base{E-OBS-05; E-ENT2-04/06; RF-P01/02.}{Realizar una tarea observada de toma de pedido sin selecciones involuntarias; tamaño y prueba pendientes.} \\
+RNF-P05\newline P2 & \resp{Dueño (Jerry)}{\autEntDos} & \textbf{Acceso remoto.} Los reportes autorizados deberán consultarse fuera del local con la misma integridad de datos que dentro; la arquitectura y el comportamiento sin red requieren decisión aparte. & \base{E-ENT2-01/02; RF-P08/19.}{Consultar el mismo periodo desde local y exterior; comparar resultados y acordar respuesta ante corte de red.} \\
+RNF-P06\newline P1 & \resp{Contador; administrador}{\autEntDos} & \textbf{Integridad documental.} Los comprobantes vinculados deberán recuperarse completos y legibles después de cualquier compresión; no se eliminará el vínculo con el egreso. & \base{E-ENT2-22/25; RF-P17.}{Abrir el comprobante tras guardarlo y compararlo con el original; umbral de compresión pendiente.} \\
+RNF-P07\newline P2 & \resp{Caja; dueño (Jerry)}{\autObs} & \textbf{Rendimiento.} La captura de pedido y la consulta del cierre no deberán añadir una demora operativa perceptible; la meta temporal se fijará tras medir el flujo y el dispositivo real. & \base{E-OBS-03/05; E-ENT2-05.}{Medir por separado captura, envío a cocina y preparación; aprobar el umbral con usuarios.} \\
+RNF-P08\newline P1 & \resp{Dueño (Jerry); contador}{\autEntDos} & \textbf{Integridad de periodos.} Un periodo cerrado deberá conservar sus ventas y resultados originales; todo ajuste posterior será trazable y no modificará silenciosamente el cierre. & \base{E-ENT2-09/24; RF-P20.}{Comparar el cierre antes y después de un ajuste autorizado y recuperar ambos estados.} \\
+\end{longtable}}
+

@@ -16,12 +16,20 @@ especificación de requisitos y los diagramas del proceso de negocio.
 **Documento completo (31 páginas, A4):**
 [pdf/Requisitos_RedPepper.pdf](pdf/Requisitos_RedPepper.pdf)
 
-**Catálogo priorizado independiente (5 páginas, A4):**
+**Catálogo priorizado conjunto (5 páginas, A4):**
 [pdf/Catalogo_Priorizado_RedPepper.pdf](pdf/Catalogo_Priorizado_RedPepper.pdf).
 Selecciona 20 requisitos funcionales y 8 no funcionales, cada uno con actor,
 autores propuestos, base de educción y verificación. Incluye 10 riesgos
 redactados como eventos de toma de requisitos. Sus identificadores RF-P y
 RNF-P son propios de este catálogo y aún no sustituyen los del documento general.
+
+**Tres documentos independientes con las mismas tablas fuente:**
+
+| Documento | PDF | Páginas |
+|---|---|---|
+| Funcionales (20) | [Requisitos_Funcionales_RedPepper.pdf](pdf/Requisitos_Funcionales_RedPepper.pdf) | 3 |
+| No funcionales (8) | [Requisitos_No_Funcionales_RedPepper.pdf](pdf/Requisitos_No_Funcionales_RedPepper.pdf) | 2 |
+| Riesgos de educción (10 eventos) | [Riesgos_Educcion_RedPepper.pdf](pdf/Riesgos_Educcion_RedPepper.pdf) | 2 |
 
 **Un PDF por sección**, para leer o compartir sin abrir el documento entero:
 
@@ -50,6 +58,14 @@ no se rompen.
 │   ├── preambulo.tex              # Preámbulo común (paquetes, rutas, estilos)
 │   ├── Requisitos_RedPepper.tex   # Maestro: portada + índice + \input de secciones
 │   ├── Catalogo_Priorizado_RedPepper.tex # Catálogo independiente
+│   ├── Requisitos_Funcionales_RedPepper.tex # Solo funciones
+│   ├── Requisitos_No_Funcionales_RedPepper.tex # Solo atributos de calidad
+│   ├── Riesgos_Educcion_RedPepper.tex # Solo eventos de riesgo
+│   ├── catalogo/                 # Tablas compartidas entre los cuatro PDF
+│   │   ├── estilo.tex            # Autores y formato de celdas
+│   │   ├── funcionales.tex       # 20 requisitos funcionales
+│   │   ├── no_funcionales.tex    # 8 requisitos no funcionales
+│   │   └── riesgos.tex           # 10 eventos de riesgo
 │   ├── sec-01-educcion.tex        # Envoltorio: genera el PDF de la sección 1
 │   ├── sec-02-ilacion.tex         # Envoltorio: sección 2
 │   ├── sec-03-especificacion.tex  # Envoltorio: sección 3
@@ -81,6 +97,9 @@ no se rompen.
 └── pdf/                           # ENTREGABLES compilados
     ├── Requisitos_RedPepper.pdf   # Documento completo (31 páginas)
     ├── Catalogo_Priorizado_RedPepper.pdf # Catálogo independiente (5 páginas)
+    ├── Requisitos_Funcionales_RedPepper.pdf # Solo funciones (3 páginas)
+    ├── Requisitos_No_Funcionales_RedPepper.pdf # Solo calidad (2 páginas)
+    ├── Riesgos_Educcion_RedPepper.pdf # Solo riesgos (2 páginas)
     └── secciones/
         ├── 01-educcion.pdf
         ├── 02-ilacion.pdf
@@ -114,10 +133,10 @@ tlmgr install babel-spanish csquotes booktabs longtable array geometry \
 Desde la raíz del repositorio, con `make`:
 
 ```bash
-make            # documento completo + 5 PDF de sección + catálogo independiente
+make            # documento completo + 5 PDF de sección + 4 PDF del catálogo
 make general    # solo pdf/Requisitos_RedPepper.pdf
 make secciones  # solo pdf/secciones/*.pdf (compila antes el maestro)
-make catalogo   # solo pdf/Catalogo_Priorizado_RedPepper.pdf
+make catalogo   # catálogo conjunto + funcionales + no funcionales + riesgos
 make diagramas  # regenera los PNG desde las fuentes TikZ (300 dpi)
 make check      # verifica PDFs y logs (errores y referencias rotas)
 make clean      # borra auxiliares, conserva los PDF

@@ -14,6 +14,8 @@
 # ---------------------------------------------------------------------------
 MAIN     := Requisitos_RedPepper
 CATALOG  := Catalogo_Priorizado_RedPepper
+CATALOG_PARTS := Requisitos_Funcionales_RedPepper \
+                 Requisitos_No_Funcionales_RedPepper Riesgos_Educcion_RedPepper
 LATEXDIR := documento
 OUTDIR   := pdf
 SECDIR   := $(OUTDIR)/secciones
@@ -44,15 +46,17 @@ all: build
 
 build: general secciones catalogo
 
-# --- Catálogo independiente de requisitos priorizados ---------------------
+# --- Catálogo conjunto y tres documentos independientes ------------------
 catalogo:
 	@command -v latexmk >/dev/null 2>&1 || { \
 	  echo "ERROR: no se encontro latexmk. Instala TeX Live o define TINYTEX=/ruta/bin"; \
 	  exit 1; }
 	@mkdir -p $(OUTDIR)
-	cd $(LATEXDIR) && $(LATEX) $(CATALOG).tex
-	cp -f $(LATEXDIR)/$(CATALOG).pdf $(OUTDIR)/$(CATALOG).pdf
-	@echo "Listo: $(OUTDIR)/$(CATALOG).pdf"
+	@for d in $(CATALOG) $(CATALOG_PARTS); do \
+	  ( cd $(LATEXDIR) && $(LATEX) $$d.tex ) || exit 1; \
+	  cp -f $(LATEXDIR)/$$d.pdf $(OUTDIR)/$$d.pdf || exit 1; \
+	done
+	@echo "Listo: catálogo conjunto y tres documentos independientes en $(OUTDIR)/"
 
 # --- Documento completo -----------------------------------------------------
 general:
@@ -93,6 +97,11 @@ diagramas:
 check:
 	@test -s $(OUTDIR)/$(MAIN).pdf || { echo "FALLO: falta el PDF general"; exit 1; }
 	@test -s $(OUTDIR)/$(CATALOG).pdf || { echo "FALLO: falta el catálogo independiente"; exit 1; }
+	@for d in $(CATALOG_PARTS); do \
+	  test -s $(OUTDIR)/$$d.pdf || { echo "FALLO: falta $$d.pdf"; exit 1; }; \
+	  ! grep -qE "^!" $(LATEXDIR)/$$d.log || { echo "FALLO: errores en $$d.log"; exit 1; }; \
+	  ! grep -qi "undefined references" $(LATEXDIR)/$$d.log || { echo "FALLO: referencias rotas en $$d.log"; exit 1; }; \
+	done
 	@! grep -qE "^!" $(LATEXDIR)/$(MAIN).log || { echo "FALLO: errores en el log general"; exit 1; }
 	@! grep -qE "^!" $(LATEXDIR)/$(CATALOG).log || { echo "FALLO: errores en el catálogo"; exit 1; }
 	@for s in $(SECTIONS); do \
@@ -106,11 +115,12 @@ check:
 
 # --- Limpieza ---------------------------------------------------------------
 clean:
-	cd $(LATEXDIR) && latexmk -c $(MAIN).tex $(CATALOG).tex $(foreach s,$(SECTIONS),sec-$(s).tex)
+	cd $(LATEXDIR) && latexmk -c $(MAIN).tex $(CATALOG).tex $(foreach d,$(CATALOG_PARTS),$(d).tex) $(foreach s,$(SECTIONS),sec-$(s).tex)
 
 distclean:
-	cd $(LATEXDIR) && latexmk -C $(MAIN).tex $(CATALOG).tex $(foreach s,$(SECTIONS),sec-$(s).tex)
+	cd $(LATEXDIR) && latexmk -C $(MAIN).tex $(CATALOG).tex $(foreach d,$(CATALOG_PARTS),$(d).tex) $(foreach s,$(SECTIONS),sec-$(s).tex)
 	cd $(DIAGSRC) && latexmk -C $(foreach d,$(DIAGRAMS),$(d).tex)
 	rm -rf $(SECDIR)
 	rm -f $(OUTDIR)/$(MAIN).pdf
 	rm -f $(OUTDIR)/$(CATALOG).pdf
+	@for d in $(CATALOG_PARTS); do rm -f $(OUTDIR)/$$d.pdf; done
