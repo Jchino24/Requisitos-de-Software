@@ -13,6 +13,7 @@
 #       make distclean  borra auxiliares y los PDF generados
 # ---------------------------------------------------------------------------
 MAIN     := Requisitos_RedPepper
+CATALOG  := Catalogo_Priorizado_RedPepper
 LATEXDIR := documento
 OUTDIR   := pdf
 SECDIR   := $(OUTDIR)/secciones
@@ -37,11 +38,21 @@ ifneq (,$(wildcard $(TINYTEX)/latexmk))
   endif
 endif
 
-.PHONY: all build general secciones diagramas check clean distclean
+.PHONY: all build general secciones catalogo diagramas check clean distclean
 
 all: build
 
-build: general secciones
+build: general secciones catalogo
+
+# --- Catálogo independiente de requisitos priorizados ---------------------
+catalogo:
+	@command -v latexmk >/dev/null 2>&1 || { \
+	  echo "ERROR: no se encontro latexmk. Instala TeX Live o define TINYTEX=/ruta/bin"; \
+	  exit 1; }
+	@mkdir -p $(OUTDIR)
+	cd $(LATEXDIR) && $(LATEX) $(CATALOG).tex
+	cp -f $(LATEXDIR)/$(CATALOG).pdf $(OUTDIR)/$(CATALOG).pdf
+	@echo "Listo: $(OUTDIR)/$(CATALOG).pdf"
 
 # --- Documento completo -----------------------------------------------------
 general:
@@ -81,7 +92,9 @@ diagramas:
 # --- Verificacion -----------------------------------------------------------
 check:
 	@test -s $(OUTDIR)/$(MAIN).pdf || { echo "FALLO: falta el PDF general"; exit 1; }
+	@test -s $(OUTDIR)/$(CATALOG).pdf || { echo "FALLO: falta el catálogo independiente"; exit 1; }
 	@! grep -qE "^!" $(LATEXDIR)/$(MAIN).log || { echo "FALLO: errores en el log general"; exit 1; }
+	@! grep -qE "^!" $(LATEXDIR)/$(CATALOG).log || { echo "FALLO: errores en el catálogo"; exit 1; }
 	@for s in $(SECTIONS); do \
 	  test -s $(SECDIR)/$$s.pdf || { echo "FALLO: falta $(SECDIR)/$$s.pdf"; exit 1; }; \
 	  ! grep -qE "^!" $(LATEXDIR)/sec-$$s.log || { echo "FALLO: errores en sec-$$s.log"; exit 1; }; \
@@ -93,10 +106,11 @@ check:
 
 # --- Limpieza ---------------------------------------------------------------
 clean:
-	cd $(LATEXDIR) && latexmk -c $(MAIN).tex $(foreach s,$(SECTIONS),sec-$(s).tex)
+	cd $(LATEXDIR) && latexmk -c $(MAIN).tex $(CATALOG).tex $(foreach s,$(SECTIONS),sec-$(s).tex)
 
 distclean:
-	cd $(LATEXDIR) && latexmk -C $(MAIN).tex $(foreach s,$(SECTIONS),sec-$(s).tex)
+	cd $(LATEXDIR) && latexmk -C $(MAIN).tex $(CATALOG).tex $(foreach s,$(SECTIONS),sec-$(s).tex)
 	cd $(DIAGSRC) && latexmk -C $(foreach d,$(DIAGRAMS),$(d).tex)
 	rm -rf $(SECDIR)
 	rm -f $(OUTDIR)/$(MAIN).pdf
+	rm -f $(OUTDIR)/$(CATALOG).pdf

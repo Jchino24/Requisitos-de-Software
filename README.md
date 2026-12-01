@@ -16,6 +16,13 @@ especificación de requisitos y los diagramas del proceso de negocio.
 **Documento completo (31 páginas, A4):**
 [pdf/Requisitos_RedPepper.pdf](pdf/Requisitos_RedPepper.pdf)
 
+**Catálogo priorizado independiente (5 páginas, A4):**
+[pdf/Catalogo_Priorizado_RedPepper.pdf](pdf/Catalogo_Priorizado_RedPepper.pdf).
+Selecciona 20 requisitos funcionales y 8 no funcionales, cada uno con actor,
+autores propuestos, base de educción y verificación. Incluye 10 riesgos
+redactados como eventos de toma de requisitos. Sus identificadores RF-P y
+RNF-P son propios de este catálogo y aún no sustituyen los del documento general.
+
 **Un PDF por sección**, para leer o compartir sin abrir el documento entero:
 
 | Sección | PDF | Páginas |
@@ -42,6 +49,7 @@ no se rompen.
 ├── documento/                     # FUENTES LaTeX (se compila desde aquí)
 │   ├── preambulo.tex              # Preámbulo común (paquetes, rutas, estilos)
 │   ├── Requisitos_RedPepper.tex   # Maestro: portada + índice + \input de secciones
+│   ├── Catalogo_Priorizado_RedPepper.tex # Catálogo independiente
 │   ├── sec-01-educcion.tex        # Envoltorio: genera el PDF de la sección 1
 │   ├── sec-02-ilacion.tex         # Envoltorio: sección 2
 │   ├── sec-03-especificacion.tex  # Envoltorio: sección 3
@@ -72,6 +80,7 @@ no se rompen.
 │   └── 02-pos-mostrador.png
 └── pdf/                           # ENTREGABLES compilados
     ├── Requisitos_RedPepper.pdf   # Documento completo (31 páginas)
+    ├── Catalogo_Priorizado_RedPepper.pdf # Catálogo independiente (5 páginas)
     └── secciones/
         ├── 01-educcion.pdf
         ├── 02-ilacion.pdf
@@ -105,9 +114,10 @@ tlmgr install babel-spanish csquotes booktabs longtable array geometry \
 Desde la raíz del repositorio, con `make`:
 
 ```bash
-make            # documento completo + los 5 PDF de sección
+make            # documento completo + 5 PDF de sección + catálogo independiente
 make general    # solo pdf/Requisitos_RedPepper.pdf
 make secciones  # solo pdf/secciones/*.pdf (compila antes el maestro)
+make catalogo   # solo pdf/Catalogo_Priorizado_RedPepper.pdf
 make diagramas  # regenera los PNG desde las fuentes TikZ (300 dpi)
 make check      # verifica PDFs y logs (errores y referencias rotas)
 make clean      # borra auxiliares, conserva los PDF
@@ -222,7 +232,9 @@ El contenido de este documento se transcribe de dos insumos del proyecto:
    20 requisitos funcionales (RF-01 a RF-20) y 8 no funcionales
    (RNF-01 a RNF-08).
 
-No se ha inventado contenido de requisitos. No obstante:
+El documento general conserva el contenido de esos insumos. El catálogo
+priorizado independiente propone una selección y nueva redacción trazable
+a la educción; sus enunciados requieren validación. En el documento general:
 
 - **Todos los requisitos derivados son candidatos pendientes de validación**;
   ninguno constituye una línea base aprobada.
