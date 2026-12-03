@@ -21,7 +21,7 @@ OUTDIR   := pdf
 SECDIR   := $(OUTDIR)/secciones
 
 # Orden y nombre de las secciones (prefijo numérico = orden de lectura)
-SECTIONS := 01-educcion 02-ilacion 03-especificacion 04-diagramas 05-interfaces
+SECTIONS := 01-educcion 02-ilacion 03-especificacion 04-diagramas 05-interfaces 06-riesgos 07-control
 
 # Diagramas: fuentes TikZ -> PNG de 300 dpi
 DIAGDIR  := diagramas

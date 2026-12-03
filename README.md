@@ -8,20 +8,24 @@ ventas reales, distribuir compras semanales para el análisis gerencial,
 identificar compras adicionales y consultar información mensual con sus
 comprobantes asociados.
 
-El PDF se genera a partir de LaTeX y reúne la educción, la ilación, la
-especificación de requisitos y los diagramas del proceso de negocio.
+El PDF integral se genera a partir de LaTeX y reúne educción, ilación,
+especificación, requisitos priorizados, diagramas, interfaces, 50 riesgos
+valorados y control de cambios. Cada parte también tiene un PDF independiente.
+Las decisiones pendientes de Jerry y del contador están señaladas como tales.
 
 ## Entregables
 
-**Documento completo (31 páginas, A4):**
+**Catálogo integral en un archivo (43 páginas, A4):**
 [pdf/Requisitos_RedPepper.pdf](pdf/Requisitos_RedPepper.pdf)
 
-**Catálogo priorizado conjunto (9 páginas, A4):**
+**Catálogo priorizado conjunto (13 páginas, A4):**
 [pdf/Catalogo_Priorizado_RedPepper.pdf](pdf/Catalogo_Priorizado_RedPepper.pdf).
 Selecciona 20 requisitos funcionales y 8 no funcionales, cada uno con actor,
 autores propuestos, base de educción y verificación. Incluye 50 riesgos
 redactados como eventos del negocio y del sistema, con consecuencias y pruebas
-de validación. Las hipótesis técnicas se distinguen de los hechos observados.
+de validación. Cada riesgo tiene activo, amenaza, vulnerabilidad,
+probabilidad, impacto, índice y tratamiento provisional. Las hipótesis
+técnicas se distinguen de los hechos observados.
 Sus identificadores RF-P y
 RNF-P son propios de este catálogo y aún no sustituyen los del documento general.
 
@@ -31,7 +35,7 @@ RNF-P son propios de este catálogo y aún no sustituyen los del documento gener
 |---|---|---|
 | Funcionales (20) | [Requisitos_Funcionales_RedPepper.pdf](pdf/Requisitos_Funcionales_RedPepper.pdf) | 3 |
 | No funcionales (8) | [Requisitos_No_Funcionales_RedPepper.pdf](pdf/Requisitos_No_Funcionales_RedPepper.pdf) | 2 |
-| Riesgos de educción y operación (50 eventos) | [Riesgos_Educcion_RedPepper.pdf](pdf/Riesgos_Educcion_RedPepper.pdf) | 5 |
+| Riesgos de educción y operación (50 eventos valorados) | [Riesgos_Educcion_RedPepper.pdf](pdf/Riesgos_Educcion_RedPepper.pdf) | 8 |
 
 **Un PDF por sección**, para leer o compartir sin abrir el documento entero:
 
@@ -42,12 +46,22 @@ RNF-P son propios de este catálogo y aún no sustituyen los del documento gener
 | 3. Especificación | [03-especificacion.pdf](pdf/secciones/03-especificacion.pdf) | 7 |
 | 4. Diagramas | [04-diagramas.pdf](pdf/secciones/04-diagramas.pdf) | 4 |
 | 5. Interfaces | [05-interfaces.pdf](pdf/secciones/05-interfaces.pdf) | 2 |
+| 6 y 7. Riesgos y valoración | [06-riesgos.pdf](pdf/secciones/06-riesgos.pdf) | 7 |
+| 8. Control y trazabilidad | [07-control.pdf](pdf/secciones/07-control.pdf) | 2 |
 
 Cada sección conserva la numeración del documento general (la sección 2 sigue
 siendo la 2 aunque se abra sola), de modo que las referencias entre secciones
 no se rompen.
 
-**Fuentes:** [documento/](documento/) · [diagramas/](diagramas/)
+**Prototipo navegable:** [prototipo/index.html](prototipo/index.html). Abre el
+archivo en el navegador y recorre Caja, Cocina, Compras y Reportes. Guarda
+solo datos de demostración en el navegador; no procesa cobros ni impuestos.
+Las capturas de los PDF corresponden a esta versión.
+
+**Guía de exposición:** [GUIA_DEFENSA.md](GUIA_DEFENSA.md).
+
+**Fuentes:** [documento/](documento/) · [diagramas/](diagramas/) ·
+[interfaces/](interfaces/) · [prototipo/](prototipo/)
 
 ## Estructura de carpetas
 
@@ -63,22 +77,26 @@ no se rompen.
 │   ├── Requisitos_Funcionales_RedPepper.tex # Solo funciones
 │   ├── Requisitos_No_Funcionales_RedPepper.tex # Solo atributos de calidad
 │   ├── Riesgos_Educcion_RedPepper.tex # Solo eventos de riesgo
-│   ├── catalogo/                 # Tablas compartidas entre los cuatro PDF
+│   ├── catalogo/                 # Tablas reutilizadas en los PDF
 │   │   ├── estilo.tex            # Autores y formato de celdas
 │   │   ├── funcionales.tex       # 20 requisitos funcionales
 │   │   ├── no_funcionales.tex    # 8 requisitos no funcionales
-│   │   └── riesgos.tex           # 50 eventos de riesgo
+│   │   ├── riesgos.tex           # 50 eventos de riesgo
+│   │   ├── valoracion_riesgos.tex # Escala y valoración de los 50 riesgos
+│   │   └── control_y_trazabilidad.tex # Recorridos y control de cambios
 │   ├── sec-01-educcion.tex        # Envoltorio: genera el PDF de la sección 1
 │   ├── sec-02-ilacion.tex         # Envoltorio: sección 2
 │   ├── sec-03-especificacion.tex  # Envoltorio: sección 3
 │   ├── sec-04-diagramas.tex       # Envoltorio: sección 4
 │   ├── sec-05-interfaces.tex      # Envoltorio: sección 5
+│   ├── sec-06-riesgos.tex         # Envoltorio: secciones 6 y 7
+│   ├── sec-07-control.tex         # Envoltorio: sección 8
 │   └── secciones/                 # CONTENIDO de cada sección
 │       ├── educcion.tex           # 4 registros y 2 tablas de atribución
 │       ├── ilacion.tex            # Matriz única de 52 cadenas y trazabilidad
 │       ├── especificacion.tex     # Matriz única de 67 requisitos
 │       ├── diagramas.tex          # 4 figuras de proceso + diagrama de clases
-│       └── interfaces.tex         # Pantallas del prototipo (v1)
+│       └── interfaces.tex         # Pantallas del prototipo (v2)
 ├── diagramas/                     # IMÁGENES del documento (PNG 300 dpi, v2)
 │   ├── fuentes/                   # Fuentes TikZ de cada figura + estilo común
 │   │   ├── estilo.tex
@@ -92,22 +110,26 @@ no se rompen.
 │   ├── 03-cierre-mensual-niif18.png
 │   ├── 04-proceso-general.png
 │   └── 05-diagrama-clases.png
-├── interfaces/                    # Pantallas del prototipo (v1)
-│   ├── fuentes/                   # Capturas originales sin recomprimir
-│   ├── 01-dashboard-margen.png
-│   └── 02-pos-mostrador.png
+├── interfaces/                    # Capturas del prototipo navegable (v2)
+│   ├── fuentes/                   # Capturas originales conservadas
+│   ├── 01-dashboard-margen.png   # Reportes sin cifras fiscales supuestas
+│   └── 02-pos-mostrador.png      # Caja, borrador y confirmación
+├── prototipo/
+│   └── index.html                # Demostración local navegable
 └── pdf/                           # ENTREGABLES compilados
-    ├── Requisitos_RedPepper.pdf   # Documento completo (31 páginas)
-    ├── Catalogo_Priorizado_RedPepper.pdf # Catálogo independiente (9 páginas)
+    ├── Requisitos_RedPepper.pdf   # Catálogo integral (43 páginas)
+    ├── Catalogo_Priorizado_RedPepper.pdf # Catálogo priorizado (13 páginas)
     ├── Requisitos_Funcionales_RedPepper.pdf # Solo funciones (3 páginas)
     ├── Requisitos_No_Funcionales_RedPepper.pdf # Solo calidad (2 páginas)
-    ├── Riesgos_Educcion_RedPepper.pdf # Solo riesgos (5 páginas)
+    ├── Riesgos_Educcion_RedPepper.pdf # Riesgos y valoración (8 páginas)
     └── secciones/
         ├── 01-educcion.pdf
         ├── 02-ilacion.pdf
         ├── 03-especificacion.pdf
         ├── 04-diagramas.pdf
-        └── 05-interfaces.pdf
+        ├── 05-interfaces.pdf
+        ├── 06-riesgos.pdf
+        └── 07-control.pdf
 ```
 
 Cada carpeta tiene una responsabilidad: `documento/` solo código LaTeX,
@@ -135,7 +157,7 @@ tlmgr install babel-spanish csquotes booktabs longtable array geometry \
 Desde la raíz del repositorio, con `make`:
 
 ```bash
-make            # documento completo + 5 PDF de sección + 4 PDF del catálogo
+make            # catálogo integral + 7 PDF por parte + 4 PDF priorizados
 make general    # solo pdf/Requisitos_RedPepper.pdf
 make secciones  # solo pdf/secciones/*.pdf (compila antes el maestro)
 make catalogo   # catálogo conjunto + funcionales + no funcionales + riesgos
@@ -164,7 +186,7 @@ pdflatex -interaction=nonstopmode Requisitos_RedPepper.tex
 
 Las rutas son relativas a `documento/`: el preámbulo se carga con
 `\input{preambulo}`, el contenido con `\input{secciones/...}` y las figuras
-con `\graphicspath{{../diagramas/}}`.
+con `\graphicspath{{../diagramas/}{../interfaces/}}`.
 
 Los envoltorios `sec-0N-*.tex` comparten ese preámbulo y fijan el contador de
 sección para conservar la numeración del maestro. La única referencia
@@ -172,8 +194,7 @@ cruzada entre secciones (`sec:especificacion`) se resuelve con `xr` sobre
 `refs-externas.aux`, un `.aux` filtrado que `make general` genera a partir del
 maestro; por eso `make secciones` compila antes el documento completo.
 
-La compilación es **reproducible**: dos ejecuciones limpias producen los cinco
-PDF idénticos byte a byte, de modo que los archivos versionados no generan
+La compilación evita metadatos variables de fecha y ruta, de modo que los PDF versionados no generan
 diffs por fecha. Para verificar el resultado: `make check`.
 
 ## Diagramas (v2)
@@ -203,16 +224,14 @@ La versión 2 corrige los defectos detectados en la v1:
 - **Diagrama general legible**: se reemplazaron los siete carriles ilegibles
   por tres fases encadenadas, con los roles codificados por color.
 
-## Interfaces de usuario (v1)
+## Interfaces de usuario (v2)
 
-La sección 5 reproduce dos pantallas del prototipo (ERP BackOffice v2.4):
-el panel gerencial de margen bruto y el terminal de mostrador. Son
-**propuestas de interfaz, no un sistema implementado**, y sus importes son
-datos de ejemplo.
-
-El panel rotula el reparto como «5 días»; conforme a P-14 debe leerse como
-*jornadas hábiles efectivas*, igual que en los diagramas 2 y 3. Esa
-corrección queda pendiente en el prototipo.
+La sección 5 muestra capturas del [prototipo navegable](prototipo/index.html),
+que permite demostrar el recorrido de un pedido desde caja hasta cocina y
+su aparición en el historial. Compras distingue modalidad semanal de adicional
+del día y muestra una cuota orientativa entre jornadas ingresadas. El panel
+de reportes evita presentar impuestos o resultados contables no aprobados.
+Es una simulación local con datos de ejemplo, no un sistema productivo.
 
 ## Diagrama de clases
 

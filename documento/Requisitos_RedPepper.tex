@@ -1,9 +1,12 @@
 % =====================================================================
 %  Requisitos_RedPepper.tex — documento maestro
-%  Compila el PDF general: portada, índice y las cuatro secciones.
+%  Compila el catálogo integral: portada, índice y todas las secciones.
 %  Compilar con: latexmk -pdf Requisitos_RedPepper.tex  (desde documento/)
 % =====================================================================
 \input{preambulo}
+\input{catalogo/estilo}
+\hypersetup{pdftitle={RedPepper - Catalogo integral de requisitos},
+  pdfsubject={Educcion, ilacion, especificacion, riesgos y trazabilidad}}
 
 \begin{document}
 
@@ -16,13 +19,14 @@
 
   {\Huge\bfseries Proyecto RedPepper\par}
   \vspace{0.6cm}
-  {\LARGE Documento de Requisitos\par}
+  {\LARGE Catálogo integral de requisitos\par}
 
   \vspace{2.2cm}
   \rule{\linewidth}{0.4pt}\par
   \vspace{0.6cm}
   {\large Ingeniería de Requisitos\par}
   {\large Requisitos y Métodos Formales de Software\par}
+  {\small Versión de trabajo 4 · 2 de diciembre de 2026\par}
   \vspace{0.6cm}
   \rule{\linewidth}{0.4pt}\par
 
@@ -52,5 +56,10 @@
 \input{secciones/especificacion}
 \input{secciones/diagramas}
 \input{secciones/interfaces}
+\input{catalogo/riesgos}
+\input{catalogo/valoracion_riesgos}
+\input{catalogo/control_y_trazabilidad}
+\input{catalogo/funcionales}
+\input{catalogo/no_funcionales}
 
 \end{document}
