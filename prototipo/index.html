@@ -1,98 +1,43 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Red Pepper | Prototipo de operaciones</title>
-  <link rel="stylesheet" href="../marca/tokens.css">
-  <link rel="stylesheet" href="estilo.css">
-  <script src="app.js" defer></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RED PEPPER — Sánguches, Salchipapas &amp; Más</title>
+  <meta name="description" content="Plataforma RED PEPPER: carta digital para clientes, mostrador POS táctil, cocina KDS y gestión gerencial NIIF 18 / SUNAT." />
+  <link rel="icon" type="image/svg+xml" href="assets/logo-red-pepper-mark.svg" />
+  <link rel="stylesheet" href="src/styles/tokens.css" />
+  <link rel="stylesheet" href="src/styles/base.css" />
+  <link rel="stylesheet" href="src/styles/components.css" />
 </head>
 <body>
-  <div class="shell">
-    <aside class="side">
-      <img class="brand" src="../marca/logo-red-pepper.png" alt="Red Pepper, Sánguches, Salchipapas y Más" width="300" height="300" style="height:auto">
-      <nav class="nav" aria-label="Secciones">
-        <button data-view="caja">Caja</button>
-        <button data-view="cocina">Cocina</button>
-        <button data-view="compras">Compras</button>
-        <button data-view="reportes">Reportes</button>
-      </nav>
-      <small>Red Pepper · Prototipo local</small>
-    </aside>
-    <main class="main">
-      <header class="top">
-        <div><h1 id="view-title">Caja</h1><p id="view-subtitle">Arma el pedido y confirma su envío a cocina.</p></div>
-        <span class="badge">Datos de demostración</span>
-      </header>
+  <a class="skip-link" href="#app-content">Saltar al contenido principal</a>
 
-      <section id="caja" class="view" aria-label="Caja">
-        <div class="grid">
-          <div class="card">
-            <h2>Carta de ejemplo</h2>
-            <div class="chips" id="categories" aria-label="Categorías"></div>
-            <div class="products" id="products"></div>
-          </div>
-          <div class="card">
-            <h2>Pedido en borrador</h2>
-            <div class="field">
-              <label for="channel">Canal del pedido aceptado</label>
-              <select id="channel"><option>Mostrador</option><option>Pedido externo</option></select>
-            </div>
-            <div id="cart"></div>
-            <div class="total"><span>Total de ejemplo</span><span id="cart-total" aria-live="polite">S/ 0.00</span></div>
-            <button class="primary wide" id="confirm" disabled>Confirmar y enviar a cocina</button>
-            <div class="notice" id="sale-message" role="status">Registra un pedido externo una vez aceptado por el negocio.</div>
-          </div>
-        </div>
-      </section>
+  <header id="app-topbar" class="topbar"></header>
 
-      <section id="cocina" class="view" aria-label="Cocina" hidden>
-        <div class="card"><h2>Comandas recibidas</h2><div id="orders"></div></div>
-      </section>
+  <main class="main-shell">
+    <div id="portal-breadcrumb" class="portal-breadcrumb" style="display:none;"></div>
+    <div id="app-content" tabindex="-1"></div>
+  </main>
 
-      <section id="compras" class="view" aria-label="Compras" hidden>
-        <div class="grid">
-          <div class="card">
-            <h2>Nueva compra de ejemplo</h2>
-            <div class="formgrid">
-              <div class="field"><label for="supplier">Proveedor</label><input id="supplier" value="Proveedor de ejemplo"></div>
-              <div class="field"><label for="amount">Importe S/</label><input id="amount" type="number" min="0.01" max="1000000" step="0.01" value="500"></div>
-              <div class="field"><label for="purchase-date">Fecha</label><input id="purchase-date" type="date"></div>
-              <div class="field"><label for="mode">Modalidad</label><select id="mode"><option value="semanal">Semanal</option><option value="diaria">Adicional del día</option></select></div>
-              <div class="field span2" id="days-field"><label for="days">Jornadas efectivamente laboradas</label><input id="days" type="number" min="1" max="7" step="1" value="4"></div>
-            </div>
-            <p class="notice">El ejemplo usa las jornadas indicadas. El calendario y el redondeo definitivos requieren validación.</p>
-            <button class="primary" id="save-purchase">Registrar compra de ejemplo</button>
-            <p id="purchase-message" role="status"></p>
-          </div>
-          <div class="card"><h2>Imputación prevista</h2><div id="allocation"></div><h3>Compras registradas</h3><div id="purchases"></div></div>
-        </div>
-      </section>
+  <footer class="site-footer">
+    <span><strong>RED PEPPER</strong> — Sánguches, Salchipapas &amp; Más</span>
+    <span>Preparación al instante · Prototipo funcional sincronizado en navegador</span>
+  </footer>
 
-      <section id="reportes" class="view" aria-label="Reportes" hidden>
-        <div class="metricrow">
-          <div class="metric"><strong id="sales-count">0</strong><span>Ventas confirmadas</span></div>
-          <div class="metric"><strong id="sales-total">S/ 0.00</strong><span>Importe de ventas</span></div>
-          <div class="metric"><strong id="purchase-total">S/ 0.00</strong><span>Importe de compras</span></div>
-        </div>
-        <div class="grid">
-          <div class="card">
-            <h2>Historial de ventas</h2>
-            <div class="tablewrap"><table>
-              <thead><tr><th>ID</th><th>Fecha</th><th>Canal</th><th>Productos</th><th>Importe</th></tr></thead>
-              <tbody id="sales-rows"></tbody>
-            </table></div>
-          </div>
-          <div class="card">
-            <h2>Estado del cierre</h2>
-            <p class="notice">Pendientes con Jerry y el contador: plantilla contable, regla de costo, permisos y reglas fiscales.</p>
-            <button class="secondary" id="reset">Restablecer datos de demostración</button>
-          </div>
-        </div>
-      </section>
-      <footer class="foot">Los datos se guardan en este navegador. Los cobros y cierres oficiales se realizan fuera del prototipo.</footer>
-    </main>
-  </div>
+  <nav id="mobile-bottom-nav" class="mobile-bottom-nav" aria-label="Navegación móvil cliente"></nav>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script defer src="src/core/format.js"></script>
+  <script defer src="src/core/store.js"></script>
+  <script defer src="src/core/actions.js"></script>
+  <script defer src="src/components/ui.js"></script>
+  <script defer src="src/components/modal.js"></script>
+  <script defer src="src/apps/cliente.js"></script>
+  <script defer src="src/apps/pos.js"></script>
+  <script defer src="src/apps/cocina.js"></script>
+  <script defer src="src/apps/admin.js"></script>
+  <script defer src="src/apps/brand-guide.js"></script>
+  <script defer src="src/main.js"></script>
 </body>
 </html>

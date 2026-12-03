@@ -124,9 +124,10 @@ Las capturas de los PDF corresponden a esta versión.
 │   └── 04-compras.png
 ├── marca/                         # Logotipo público, paleta y fuente
 ├── prototipo/
-│   ├── index.html                # Demostración local navegable
-│   ├── app.js
-│   └── estilo.css
+│   ├── index.html                # Demostración local navegable (v3 modular)
+│   ├── src/                      # core, components, apps y estilos
+│   └── assets/                   # Logotipos SVG y fotografía WebP
+├── .agents/skills/               # 12 skills reutilizables de auditoría y UI
 └── pdf/                           # ENTREGABLES compilados
     ├── Requisitos_RedPepper.pdf   # Catálogo integral (52 páginas)
     ├── Catalogo_Priorizado_RedPepper.pdf # Catálogo priorizado (20 páginas)

@@ -1,7 +1,28 @@
 # Prototipo navegable de Red Pepper
 
-Abre `index.html` en un navegador y conserva la carpeta `marca/` junto a `prototipo/`. El proyecto funciona sin conexión. Para cargar el ejemplo, agrega `?demo=1#caja`, `?demo=1#cocina`, `?demo=1#compras` o `?demo=1#reportes` a la URL en un perfil sin ventas ni borradores guardados.
+Demostración local del sistema, sin conexión ni backend. Se abre `index.html`
+en el navegador; los datos quedan en el navegador y no se procesan cobros ni
+impuestos reales.
 
-En Caja se crea el borrador de un pedido aceptado. Elige una salchipapa, agrega cremas, ajusta la cantidad y confirma. La venta y la comanda reciben el mismo ID. Cocina conserva el detalle y puede marcarla lista. En Compras, el ejemplo de S/500 entre cuatro jornadas muestra cuatro cuotas de S/125. Reportes permite comprobar el ID y el canal del pedido. El navegador conserva los datos y ofrece restablecerlos desde Reportes.
+## Estructura (v3, modular)
 
-Las etiquetas de cada pantalla remiten a RF-P01/02/03/05/08/09/10/11/15 y RNF-P04. Las capturas del documento están en `../interfaces/`. El prototipo no es un sistema listo para operar: no autentica usuarios, no cobra, no adjunta comprobantes, no emite documentos SUNAT y no calcula impuestos o utilidades. Las reglas contables, los permisos, el calendario y la arquitectura requieren validación con Jerry y el contador.
+```
+prototipo/
+├── index.html          # Única página; carga los módulos
+├── src/
+│   ├── core/           # estado, formato y acciones
+│   ├── components/     # piezas reutilizables de interfaz
+│   ├── apps/           # caja, cocina, compras, reportes
+│   └── styles/         # tokens, base y componentes
+└── assets/             # logotipos SVG y fotografía WebP (branding oficial)
+```
+
+La versión monolítica anterior (`app.js` + `estilo.css`) se dividió en estos
+módulos; el histórico está en `CHANGELOG.md`.
+
+## Recorrido
+
+Caja arma el pedido y confirma; Cocina recibe la comanda y la marca lista;
+Compras prorratea el ejemplo de S/500 entre cuatro jornadas; Reportes comprueba
+el ID y el canal del pedido. Para cargar el ejemplo directo:
+`?demo=1#caja`, `?demo=1#cocina`, `?demo=1#compras` o `?demo=1#reportes`.
