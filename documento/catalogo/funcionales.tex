@@ -1,4 +1,4 @@
-\section{Requisitos funcionales seleccionados}
+\TituloRequisitos{Requisitos funcionales priorizados}
 {\footnotesize\setlength{\tabcolsep}{3pt}
 \begin{longtable}{L{1.45cm} L{3.45cm} L{5.2cm} L{4.95cm}}
 \caption{Veinte requisitos funcionales priorizados y trazables.}\label{tab:rf-priorizados}\\
@@ -11,7 +11,7 @@
 \bottomrule\endfoot
 RF-P01\newline P1 & \resp{Caja}{\autEntUno} & El sistema deberá permitir armar y corregir un pedido antes de confirmarlo. La confirmación separa un borrador de una venta registrada. & \base{E-ENT2-06/09; E-OBS-04.}{Agregar y corregir ítems en un borrador; confirmar una sola vez y comprobar que la venta conserva el detalle.} \\
 RF-P02\newline P1 & \resp{Caja; cocina}{\autObs} & Al confirmar un pedido, el sistema deberá emitir una comanda con identificador, productos, cantidades y adicionales para cocina. & \base{E-ENT2-06; E-OBS-02/04.}{Comparar el pedido confirmado con la comanda y comprobar que ambos comparten identificador.} \\
-RF-P03\newline P1 & \resp{Caja; dueño (Jerry)}{\autPre} & El sistema deberá registrar cada venta confirmada con fecha de jornada, canal, productos e importe efectivamente cobrado. Esto permite conservar ventas reales de mostrador y otros pedidos admitidos. & \base{E-PRE-01; E-ENT2-28.}{Registrar ventas de dos canales y verificar importes y canal en el historial y el consolidado.} \\
+RF-P03\newline P1 & \resp{Caja; dueño (Jerry)}{\autPre} & El sistema deberá registrar cada venta confirmada con fecha de jornada, canal, productos e importe efectivamente cobrado. Una consulta de carta se contabiliza cuando se convierte en un pedido aceptado y la venta se confirma. & \base{E-PRE-01; E-ENT2-28.}{Confirmar un pedido de mostrador y uno externo aceptado. Conciliar ambos importes y verificar que una consulta sin pedido aporta cero al total.} \\
 RF-P04\newline P1 & \resp{Administrador; dueño (Jerry)}{\autPre} & El sistema deberá permitir mantener la carta con producto, categoría, precio y vigencia, sin cambiar el precio histórico de ventas anteriores. & \base{E-PRE-12; E-ENT2-08/15.}{Cambiar un precio y comprobar que la carta usa el nuevo valor mientras la venta previa conserva el cobrado.} \\
 RF-P05\newline P1 & \resp{Caja; administrador}{\autEntDos} & El sistema deberá identificar productos agotados e impedir su confirmación en un nuevo pedido según la disponibilidad registrada. & \base{E-ENT2-11.}{Marcar un producto agotado y verificar que no se confirma; acordar quién actualiza la disponibilidad.} \\
 RF-P06\newline P2 & \resp{Dueño (Jerry); administrador}{\autEntDos} & El sistema deberá permitir buscar ventas históricas por jornada y producto, conservando el identificador del producto aunque cambie su nombre o precio. & \base{E-ENT2-08/10.}{Buscar una venta anterior por fecha y producto después de modificar la carta.} \\

@@ -2,36 +2,52 @@
 \FloatBarrier
 \section{Interfaces de usuario y demostración}
 \label{sec:interfaces}
-\noindent{\small\textbf{Versión 2} \textperiodcentered{} prototipo de validación del catálogo.}\par\vspace{0.5em}
+\noindent{\small\textbf{Versión 3} \textperiodcentered{} prototipo con la identidad de Red Pepper.}\par\vspace{0.5em}
 
 El archivo \texttt{prototipo/index.html} se puede abrir localmente en un
-navegador. Permite armar un borrador, confirmarlo una vez, consultar su
-comanda, marcarla lista, registrar una compra de demostración y consultar
-historial y totales. Los datos se guardan solo en el navegador. No hay cobro,
-servidor, autenticación, emisión SUNAT ni cálculo fiscal real. Los nombres y
-precios visibles son datos de ejemplo, no la carta validada por Jerry.
+navegador. Permite armar un borrador con cremas, confirmar, consultar la
+comanda, marcarla lista, simular compras y revisar el historial. Usa el
+logotipo de la carta pública y la paleta BM-01. Los precios y la
+disponibilidad son ejemplos. Los datos quedan en el navegador y los
+cobros y cierres oficiales se realizan fuera de la demostración.
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=\linewidth]{02-pos-mostrador.png}
-  \caption{Caja (v2). Borrador editable, canal, producto agotado no elegible y
-  confirmación que genera una comanda identificada. Corresponde a
-  RF-P01/02/03/05; el cobro queda fuera de la simulación.}
+  \caption{Caja (v3). Categorías de ejemplo, borrador editable, cremas,
+  canal del pedido aceptado y producto agotado identificado. Al confirmar
+  se genera una comanda. RF-P01/02/03/05.}
   \label{fig:pos}
 \end{figure}
 
 \begin{figure}[H]
   \centering
+  \includegraphics[width=\linewidth]{03-comandas-cocina.png}
+  \caption{Cocina (v3). La comanda conserva el identificador y muestra
+  producto, cantidad, cremas y canal. RF-P02 y R-OBS-03.}
+  \label{fig:cocina}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{04-compras.png}
+  \caption{Compras (v3). La modalidad semanal muestra las cuotas por
+  jornada y conserva el total. La modalidad adicional usa toda la compra
+  en su fecha. RF-P10/11 y RNF-P03.}
+  \label{fig:compras}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
   \includegraphics[width=\linewidth]{01-dashboard-margen.png}
-  \caption{Reportes (v2). Muestra ventas confirmadas y su detalle sin
-  presentar una utilidad o un impuesto no aprobados. El estado mensual
-  advierte qué plantilla, reglas y permisos faltan validar con Jerry y el
-  contador. Corresponde a RF-P08/15/19.}
+  \caption{Reportes (v3). Muestra ventas confirmadas con su detalle y
+  canal. Identifica las decisiones pendientes para el reporte mensual y
+  los permisos. Demostración parcial de RF-P08/15/19.}
   \label{fig:dashboard}
 \end{figure}
 
 \paragraph{Recorrido de demostración.} En Caja se agrega un producto
-disponible, se cambia la cantidad y se confirma el borrador. Cocina recibe
+disponible, se eligen las cremas y se confirma el borrador. Cocina recibe
 una comanda con el mismo ID y permite marcarla lista. Reportes muestra una
 venta con ese ID, canal, detalle e importe. En Compras se selecciona
 \emph{semanal} o \emph{adicional del día}; la primera presenta una cuota

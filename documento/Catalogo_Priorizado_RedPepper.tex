@@ -1,14 +1,15 @@
-% Catálogo independiente basado en la educción documentada de RedPepper.
+% Catálogo independiente basado en la educción documentada de Red Pepper.
 % Compilar desde documento/: latexmk -pdf Catalogo_Priorizado_RedPepper.tex
 \input{preambulo}
-\hypersetup{pdftitle={Catálogo priorizado de requisitos de RedPepper},
+\hypersetup{pdftitle={Catálogo priorizado de requisitos de Red Pepper},
   pdfsubject={Requisitos candidatos y eventos de riesgo}}
 
 \input{catalogo/estilo}
 
 \begin{document}
+\RPCabecera{Catálogo priorizado}
 \begin{center}
-  {\LARGE\bfseries RedPepper: catálogo priorizado de requisitos\par}
+  {\LARGE\bfseries Red Pepper: catálogo priorizado de requisitos\par}
   \vspace{0.3em}
   {\large Requisitos funcionales, no funcionales y eventos de riesgo\par}
 \end{center}
@@ -26,12 +27,10 @@ la consulta y el control posterior. La prioridad es propuesta del equipo.
 Los códigos RF-P y RNF-P identifican este catálogo priorizado y no sustituyen
 los códigos RF y RNF del documento principal antes de una conciliación formal.
 
-Se revisaron también las copias locales APP-NexASec, NexFlow y volcan-party.
-Sus proyectos son de otros dominios y no aportan evidencia de RedPepper; por
-ello no se utilizaron para formular requisitos. El sustento se limita a los
-eventos de educción y a las aclaraciones citadas en cada fila. La columna
-\emph{Verificación} propone una prueba observable y señala las decisiones
-que todavía necesitan validación.
+La \href{https://nexlabs.net.pe/Red-Pepper-menu/}{carta pública}
+complementa el contexto comercial. El caso RF-P03 distingue la consulta de
+un pedido externo aceptado y confirmado. La columna \emph{Verificación}
+indica qué observar durante la prueba y qué decisiones requieren validación.
 
 \input{catalogo/funcionales}
 \input{catalogo/no_funcionales}

@@ -1,7 +1,7 @@
 \section{Control del catálogo y trazabilidad de cambios}
 \label{sec:control-catalogo}
-\noindent\textbf{Estado de esta entrega:} versión de trabajo 4, 2 de diciembre de
-2026. Autoría documental: Gabriel Pajuelo, Armando Enriquez, Victor Lupinta,
+\noindent\textbf{Estado de esta entrega:} versión de trabajo \RPVersion,
+\RPFecha. Autoría documental: Gabriel Pajuelo, Armando Enriquez, Victor Lupinta,
 Jose Chino y José Choquehuanca. Fuente principal de las necesidades de
 negocio: Jerry. Las asignaciones individuales de autoría siguen siendo una
 propuesta editorial que el grupo debe cotejar. Ningún requisito candidato,
@@ -27,6 +27,7 @@ como catálogo F-02 y requieren conciliación formal con la selección.
 \midrule\endhead
 \bottomrule\endfoot
 E-OBS-04; E-ENT2-06 & I-OBS-04; I-ENT2-06 & R-OBS-01/02; R-ENT2-02 & RF-P01/02/03 & RE-21/22 & V-OBS-01/02; confirmar una vez y comparar comanda. \\
+E-ENT2-28 & I-ENT2-28 & R-ENT2-17 & RF-P03/07 & RE-11 & V-ENT2-17 y caso CP-01: consulta, pedido aceptado y corte. \\
 E-PRE-05 & I-PRE-05 & R-PRE-01/02/03 & RF-P10/11/13 & RE-01/03 & V-PRE-01/02; Jerry confirma objeto del reparto. \\
 E-ENT2-14 & I-ENT2-14 & R-ENT2-07 & RF-P11; RNF-P03 & RE-02 & V-ENT2-07; cuatro jornadas y total conservado. \\
 E-ENT2-11 & I-ENT2-11 & R-ENT2-05 & RF-P05 & RE-08/13 & V-ENT2-05; agotado antes de confirmar. \\
@@ -53,6 +54,7 @@ C-01 & E-PRE-05 usa la palabra ventas para explicar reparto de compras. & I-PRE-
 C-02 & F-02 conserva cinco días fijos; E-ENT2-14 excluye jornadas no trabajadas. & R-ENT2-07 y RF-P11 usan jornadas efectivas. R-PRE-02 conserva total y se prueba con cuatro jornadas. & Revisar diagrama de prorrateo, RNF-P03, RE-02 y prueba V-ENT2-07; S/500 se reparte S/125 por jornada. \\
 C-03 & BAI, intereses y clasificación NIIF 18 aparecen sin plantilla contable aprobada. & RF-P15 remite a plantilla y reglas validadas; el prototipo omite utilidad e impuestos ficticios. & Revisar R-PRE-06/08, RF-P16, diagrama de cierre y RE-04/05; comparar con caso del contador. \\
 C-04 & La interfaz anterior mostraba reparto de cinco días, IGV y estado SUNAT como si fueran definitivos. & Pantallas v2 separan lo demostrado de lo pendiente y muestran el flujo pedido-comanda-venta. & Revisar RF-P01/02/03/10/11/15 y RE-09; ejecutar recorrido de demostración. \\
+C-05 & La carta comercial permite consultar la oferta y contactar al negocio. Faltaba explicar su relación con Caja. & La versión \RPVersion{} incorpora BM-01 y CP-01, adopta la marca y demuestra un pedido externo aceptado en Caja. & Revisar RF-P03/07 y RE-11. Contrastar una consulta sin pedido con un pedido aceptado que cruza el corte. \\
 \end{longtable}}
 
 \paragraph{Regla para futuras modificaciones.} Al cambiar un dato E se
@@ -60,4 +62,4 @@ revisarán sus inferencias I, todos los requisitos R y RF-P/RNF-P afectados,
 pruebas V, riesgos RE, diagramas e interfaces. El registro de cambios debe
 conservar fecha, responsable, motivo, versión anterior, versión nueva,
 decisión de Jerry o del contador cuando corresponda y evidencia de la prueba.
-Las filas C-01 a C-04 describen cambios del equipo aún sujetos a validación.
+Las filas C-01 a C-05 registran cambios documentales y decisiones a validar.

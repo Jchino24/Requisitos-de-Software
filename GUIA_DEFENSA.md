@@ -16,7 +16,7 @@ Esta guía propone una distribución equilibrada del tiempo entre los cinco inte
 2. Elegir **RF-P11**. Mostrar E-PRE-05 y E-ENT2-14, luego I-PRE-05 e I-ENT2-14, R-PRE-02 y R-ENT2-07, y la prueba de S/500 entre cuatro jornadas de S/125. Explicar que Jerry aún debe aprobar calendario y política de costo.
 3. Mostrar **RE-01 y RE-02**: contradicción sobre objeto del reparto y número de jornadas. Explicar por qué P e I son estimaciones iniciales y qué evidencia permitiría cambiarlas.
 4. Abrir [el prototipo](prototipo/index.html). En Caja, agregar un producto y confirmarlo; en Cocina, localizar la comanda con el mismo ID; en Reportes, localizar la venta. En Compras, contrastar modalidad semanal y adicional.
-5. Mostrar la tabla C-01 a C-04 de control de cambios y explicar qué documentos se revisan si Jerry corrige la regla del prorrateo.
+5. Mostrar la tabla C-01 a C-05. Explicar qué documentos se revisan si Jerry corrige la regla del prorrateo o cambia el momento en que caja incorpora un pedido externo a la jornada.
 
 ## Respuestas que deben estar listas
 

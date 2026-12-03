@@ -1,0 +1,16 @@
+\input{../marca/colores}
+
+\newcommand{\RPVersion}{5}
+\newcommand{\RPFecha}{2 de diciembre de 2026}
+\newcommand{\RPLogo}[1]{\includegraphics[width=#1]{../marca/logo-red-pepper.png}}
+
+\newcommand{\RPCabecera}[1]{%
+  \par\noindent
+  \raisebox{-.5\height}{\RPLogo{1.45cm}}\hspace{.65cm}%
+  \raisebox{-.5\height}{\shortstack[l]{%
+    \textcolor{RPVerde}{\textbf{Red Pepper}}\\
+    \small #1\quad\textcolor{RPVerde}{\textbullet}\quad Versión \RPVersion}}%
+  \par\vspace{.5em}
+  {\color{RPVerde}\hrule height .55pt}%
+  \vspace{.65em}%
+}

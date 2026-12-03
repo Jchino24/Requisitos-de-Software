@@ -1,6 +1,6 @@
-# Proyecto RedPepper — Documento de Requisitos
+# Red Pepper · Catálogo de requisitos
 
-Documento de ingeniería de requisitos del caso de estudio **RedPepper**
+Documento de ingeniería de requisitos del caso de estudio **Red Pepper**
 (ventas en mostrador, abastecimiento con prorrateo de compras y cierre
 mensual de resultados). El proyecto busca conectar la atención en mostrador
 con el registro de compras y el control de resultados del negocio: registrar
@@ -11,11 +11,16 @@ comprobantes asociados.
 El PDF integral se genera a partir de LaTeX y reúne educción, ilación,
 especificación, requisitos priorizados, diagramas, interfaces, 50 riesgos
 valorados y control de cambios. Cada parte también tiene un PDF independiente.
-Las decisiones pendientes de Jerry y del contador están señaladas como tales.
+La versión 5 agrupa la matriz histórica y la selección priorizada en
+Especificación. Las decisiones pendientes de Jerry y del contador están
+señaladas en las tablas. La [identidad de marca](marca/README.md) y la
+[carta pública](https://nexlabs.net.pe/Red-Pepper-menu/) aportan contexto
+comercial y visual. Caja registra pedidos aceptados. Una consulta de
+carta o un mensaje anterior a la aceptación queda fuera de ventas.
 
 ## Entregables
 
-**Catálogo integral en un archivo (43 páginas, A4):**
+**Catálogo integral en un archivo (45 páginas, A4):**
 [pdf/Requisitos_RedPepper.pdf](pdf/Requisitos_RedPepper.pdf)
 
 **Catálogo priorizado conjunto (13 páginas, A4):**
@@ -43,10 +48,10 @@ RNF-P son propios de este catálogo y aún no sustituyen los del documento gener
 |---|---|---|
 | 1. Educción | [01-educcion.pdf](pdf/secciones/01-educcion.pdf) | 6 |
 | 2. Ilación | [02-ilacion.pdf](pdf/secciones/02-ilacion.pdf) | 11 |
-| 3. Especificación | [03-especificacion.pdf](pdf/secciones/03-especificacion.pdf) | 7 |
+| 3. Especificación y requisitos priorizados | [03-especificacion.pdf](pdf/secciones/03-especificacion.pdf) | 11 |
 | 4. Diagramas | [04-diagramas.pdf](pdf/secciones/04-diagramas.pdf) | 4 |
-| 5. Interfaces | [05-interfaces.pdf](pdf/secciones/05-interfaces.pdf) | 2 |
-| 6 y 7. Riesgos y valoración | [06-riesgos.pdf](pdf/secciones/06-riesgos.pdf) | 7 |
+| 5. Interfaces | [05-interfaces.pdf](pdf/secciones/05-interfaces.pdf) | 3 |
+| 6 y 7. Riesgos y valoración | [06-riesgos.pdf](pdf/secciones/06-riesgos.pdf) | 8 |
 | 8. Control y trazabilidad | [07-control.pdf](pdf/secciones/07-control.pdf) | 2 |
 
 Cada sección conserva la numeración del documento general (la sección 2 sigue
@@ -96,7 +101,7 @@ Las capturas de los PDF corresponden a esta versión.
 │       ├── ilacion.tex            # Matriz única de 52 cadenas y trazabilidad
 │       ├── especificacion.tex     # Matriz única de 67 requisitos
 │       ├── diagramas.tex          # 4 figuras de proceso + diagrama de clases
-│       └── interfaces.tex         # Pantallas del prototipo (v2)
+│       └── interfaces.tex         # Pantallas del prototipo (v3)
 ├── diagramas/                     # IMÁGENES del documento (PNG 300 dpi, v2)
 │   ├── fuentes/                   # Fuentes TikZ de cada figura + estilo común
 │   │   ├── estilo.tex
@@ -110,14 +115,19 @@ Las capturas de los PDF corresponden a esta versión.
 │   ├── 03-cierre-mensual-niif18.png
 │   ├── 04-proceso-general.png
 │   └── 05-diagrama-clases.png
-├── interfaces/                    # Capturas del prototipo navegable (v2)
+├── interfaces/                    # Capturas del prototipo navegable (v3)
 │   ├── fuentes/                   # Capturas originales conservadas
 │   ├── 01-dashboard-margen.png   # Reportes sin cifras fiscales supuestas
-│   └── 02-pos-mostrador.png      # Caja, borrador y confirmación
+│   ├── 02-pos-mostrador.png      # Caja, borrador y confirmación
+│   ├── 03-comandas-cocina.png
+│   └── 04-compras.png
+├── marca/                         # Logotipo público, paleta y fuente
 ├── prototipo/
-│   └── index.html                # Demostración local navegable
+│   ├── index.html                # Demostración local navegable
+│   ├── app.js
+│   └── estilo.css
 └── pdf/                           # ENTREGABLES compilados
-    ├── Requisitos_RedPepper.pdf   # Catálogo integral (43 páginas)
+    ├── Requisitos_RedPepper.pdf   # Catálogo integral (45 páginas)
     ├── Catalogo_Priorizado_RedPepper.pdf # Catálogo priorizado (13 páginas)
     ├── Requisitos_Funcionales_RedPepper.pdf # Solo funciones (3 páginas)
     ├── Requisitos_No_Funcionales_RedPepper.pdf # Solo calidad (2 páginas)
@@ -142,7 +152,7 @@ diagramas o el texto por versiones más pulidas, no hay que renombrar rutas.
 
 - **TeX Live** (o TinyTeX) con `pdflatex` y `latexmk`.
 - Paquetes: `babel-spanish`, `csquotes`, `booktabs`, `longtable`, `array`,
-  `geometry`, `hyperref`, `graphicx`, `float`, `placeins`, `lmodern`.
+  `geometry`, `hyperref`, `graphicx`, `float`, `placeins`, `lmodern`, `xcolor`.
 - Opcional: `cm-super` si se prefiere escalar fuentes Type1 en lugar de
   `lmodern`.
 
@@ -197,7 +207,7 @@ maestro; por eso `make secciones` compila antes el documento completo.
 La compilación evita metadatos variables de fecha y ruta, de modo que los PDF versionados no generan
 diffs por fecha. Para verificar el resultado: `make check`.
 
-## Diagramas (v2)
+## Diagramas
 
 Los cuatro diagramas se dibujan con **TikZ**, no con capturas de pantalla: son
 vectoriales, comparten tipografía y paleta con el documento, y se regeneran
@@ -224,14 +234,18 @@ La versión 2 corrige los defectos detectados en la v1:
 - **Diagrama general legible**: se reemplazaron los siete carriles ilegibles
   por tres fases encadenadas, con los roles codificados por color.
 
-## Interfaces de usuario (v2)
+La revisión v3 usa la cabecera de marca, separa las ramas de compra y
+documenta el camino de cierre cuando falta una regla fiscal aprobada y
+vigente. Vincula el sustento disponible al egreso y deja la forma de
+validar el archivo a la especificación correspondiente.
 
-La sección 5 muestra capturas del [prototipo navegable](prototipo/index.html),
-que permite demostrar el recorrido de un pedido desde caja hasta cocina y
-su aparición en el historial. Compras distingue modalidad semanal de adicional
-del día y muestra una cuota orientativa entre jornadas ingresadas. El panel
-de reportes evita presentar impuestos o resultados contables no aprobados.
-Es una simulación local con datos de ejemplo, no un sistema productivo.
+## Interfaces de usuario (v3)
+
+La sección 5 muestra cuatro pantallas del [prototipo navegable](prototipo/index.html)
+con el logotipo y la paleta de Red Pepper. Caja permite elegir cremas y el
+canal del pedido. Cocina recibe la comanda con el mismo ID que ve Reportes.
+Compras muestra cuotas de ejemplo que conservan el importe original.
+El prototipo guarda datos de demostración en el navegador.
 
 ## Diagrama de clases
 

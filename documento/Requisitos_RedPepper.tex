@@ -13,22 +13,23 @@
 % ---------------------------------------------------------------------
 % PORTADA
 % ---------------------------------------------------------------------
+\hypersetup{pageanchor=false}
 \begin{titlepage}
   \centering
-  \vspace*{2.0cm}
+  \vspace*{1.4cm}
+  \RPLogo{4.8cm}\par
+  \vspace{1.45cm}
+  {\Huge\bfseries\color{RPVerde} Catálogo integral de requisitos\par}
+  \vspace{.35cm}
+  {\Large Proyecto Red Pepper\par}
 
-  {\Huge\bfseries Proyecto RedPepper\par}
-  \vspace{0.6cm}
-  {\LARGE Catálogo integral de requisitos\par}
-
-  \vspace{2.2cm}
-  \rule{\linewidth}{0.4pt}\par
-  \vspace{0.6cm}
+  \vspace{1.2cm}
+  {\color{RPVerde}\rule{.72\linewidth}{0.55pt}}\par
+  \vspace{0.4cm}
   {\large Ingeniería de Requisitos\par}
   {\large Requisitos y Métodos Formales de Software\par}
-  {\small Versión de trabajo 4 · 2 de diciembre de 2026\par}
-  \vspace{0.6cm}
-  \rule{\linewidth}{0.4pt}\par
+  \vspace{.3cm}
+  {\small Versión de trabajo \RPVersion\par}
 
   \vfill
 
@@ -45,21 +46,21 @@
 
   \vfill
 
-  {\large \today\par}
+  {\large \RPFecha\par}
 \end{titlepage}
+\hypersetup{pageanchor=true}
 
 \tableofcontents
 \newpage
 
+\input{secciones/contexto}
 \input{secciones/educcion}
 \input{secciones/ilacion}
-\input{secciones/especificacion}
+\input{secciones/especificacion-integrada}
 \input{secciones/diagramas}
 \input{secciones/interfaces}
 \input{catalogo/riesgos}
 \input{catalogo/valoracion_riesgos}
 \input{catalogo/control_y_trazabilidad}
-\input{catalogo/funcionales}
-\input{catalogo/no_funcionales}
 
 \end{document}
