@@ -11,8 +11,9 @@ comprobantes asociados.
 El PDF integral se genera a partir de LaTeX y reúne educción, ilación,
 especificación, requisitos priorizados, diagramas, interfaces, 50 riesgos
 valorados y control de cambios. Cada parte también tiene un PDF independiente.
-La versión 5 agrupa la matriz histórica y la selección priorizada en
-Especificación. Las decisiones pendientes de Jerry y del contador están
+La versión 6 agrupa 38 requisitos funcionales y 36 no funcionales por
+segmento junto a la matriz histórica en Especificación. Las decisiones
+pendientes de Jerry y del contador están
 señaladas en las tablas. La [identidad de marca](marca/README.md) y la
 [carta pública](https://nexlabs.net.pe/Red-Pepper-menu/) aportan contexto
 comercial y visual. Caja registra pedidos aceptados. Una consulta de
@@ -20,12 +21,12 @@ carta o un mensaje anterior a la aceptación queda fuera de ventas.
 
 ## Entregables
 
-**Catálogo integral en un archivo (45 páginas, A4):**
+**Catálogo integral en un archivo (52 páginas, A4):**
 [pdf/Requisitos_RedPepper.pdf](pdf/Requisitos_RedPepper.pdf)
 
-**Catálogo priorizado conjunto (13 páginas, A4):**
+**Catálogo priorizado conjunto (20 páginas, A4):**
 [pdf/Catalogo_Priorizado_RedPepper.pdf](pdf/Catalogo_Priorizado_RedPepper.pdf).
-Selecciona 20 requisitos funcionales y 8 no funcionales, cada uno con actor,
+Reúne 38 requisitos funcionales y 36 no funcionales, cada uno con actor,
 autores propuestos, base de educción y verificación. Incluye 50 riesgos
 redactados como eventos del negocio y del sistema, con consecuencias y pruebas
 de validación. Cada riesgo tiene activo, amenaza, vulnerabilidad,
@@ -38,8 +39,8 @@ RNF-P son propios de este catálogo y aún no sustituyen los del documento gener
 
 | Documento | PDF | Páginas |
 |---|---|---|
-| Funcionales (20) | [Requisitos_Funcionales_RedPepper.pdf](pdf/Requisitos_Funcionales_RedPepper.pdf) | 3 |
-| No funcionales (8) | [Requisitos_No_Funcionales_RedPepper.pdf](pdf/Requisitos_No_Funcionales_RedPepper.pdf) | 2 |
+| Funcionales (38) | [Requisitos_Funcionales_RedPepper.pdf](pdf/Requisitos_Funcionales_RedPepper.pdf) | 5 |
+| No funcionales (36) | [Requisitos_No_Funcionales_RedPepper.pdf](pdf/Requisitos_No_Funcionales_RedPepper.pdf) | 6 |
 | Riesgos de educción y operación (50 eventos valorados) | [Riesgos_Educcion_RedPepper.pdf](pdf/Riesgos_Educcion_RedPepper.pdf) | 8 |
 
 **Un PDF por sección**, para leer o compartir sin abrir el documento entero:
@@ -48,7 +49,7 @@ RNF-P son propios de este catálogo y aún no sustituyen los del documento gener
 |---|---|---|
 | 1. Educción | [01-educcion.pdf](pdf/secciones/01-educcion.pdf) | 6 |
 | 2. Ilación | [02-ilacion.pdf](pdf/secciones/02-ilacion.pdf) | 11 |
-| 3. Especificación y requisitos priorizados | [03-especificacion.pdf](pdf/secciones/03-especificacion.pdf) | 11 |
+| 3. Especificación y requisitos priorizados | [03-especificacion.pdf](pdf/secciones/03-especificacion.pdf) | 17 |
 | 4. Diagramas | [04-diagramas.pdf](pdf/secciones/04-diagramas.pdf) | 4 |
 | 5. Interfaces | [05-interfaces.pdf](pdf/secciones/05-interfaces.pdf) | 3 |
 | 6 y 7. Riesgos y valoración | [06-riesgos.pdf](pdf/secciones/06-riesgos.pdf) | 8 |
@@ -84,8 +85,8 @@ Las capturas de los PDF corresponden a esta versión.
 │   ├── Riesgos_Educcion_RedPepper.tex # Solo eventos de riesgo
 │   ├── catalogo/                 # Tablas reutilizadas en los PDF
 │   │   ├── estilo.tex            # Autores y formato de celdas
-│   │   ├── funcionales.tex       # 20 requisitos funcionales
-│   │   ├── no_funcionales.tex    # 8 requisitos no funcionales
+│   │   ├── funcionales.tex       # 38 requisitos funcionales
+│   │   ├── no_funcionales.tex    # 36 requisitos no funcionales
 │   │   ├── riesgos.tex           # 50 eventos de riesgo
 │   │   ├── valoracion_riesgos.tex # Escala y valoración de los 50 riesgos
 │   │   └── control_y_trazabilidad.tex # Recorridos y control de cambios
@@ -127,10 +128,10 @@ Las capturas de los PDF corresponden a esta versión.
 │   ├── app.js
 │   └── estilo.css
 └── pdf/                           # ENTREGABLES compilados
-    ├── Requisitos_RedPepper.pdf   # Catálogo integral (45 páginas)
-    ├── Catalogo_Priorizado_RedPepper.pdf # Catálogo priorizado (13 páginas)
-    ├── Requisitos_Funcionales_RedPepper.pdf # Solo funciones (3 páginas)
-    ├── Requisitos_No_Funcionales_RedPepper.pdf # Solo calidad (2 páginas)
+    ├── Requisitos_RedPepper.pdf   # Catálogo integral (52 páginas)
+    ├── Catalogo_Priorizado_RedPepper.pdf # Catálogo priorizado (20 páginas)
+    ├── Requisitos_Funcionales_RedPepper.pdf # Solo funciones (5 páginas)
+    ├── Requisitos_No_Funcionales_RedPepper.pdf # Solo calidad (6 páginas)
     ├── Riesgos_Educcion_RedPepper.pdf # Riesgos y valoración (8 páginas)
     └── secciones/
         ├── 01-educcion.pdf
@@ -274,6 +275,22 @@ relacionado y autores propuestos. La matriz de especificación reúne 20 RF,
 8 RNF y 39 requisitos candidatos, también con actor y autores por fila.
 La ilación conserva una tabla de cambios con sus razones. Los actores del
 sistema son roles de uso y no se confunden con los autores del informe.
+
+## Cobertura de la versión 6
+
+| Segmento | Funcionales | No funcionales | Prueba de calidad representativa |
+|---|---:|---:|---|
+| Caja y carta | 7 | 7 | Medir captura táctil y comprobar que un reintento conserve una sola venta. |
+| Cocina y despacho | 4 | 5 | Comparar productos, cantidades y cremas con la comanda. Medir el envío por separado de la preparación. |
+| Compras y costos | 11 | 3 | Conciliar importe, cuotas y reporte después de corregir una compra. |
+| Jornada, reportes y cierre | 9 | 7 | Probar el corte a medianoche y reproducir cifras con su versión de regla. |
+| Comprobantes y sustento | 4 | 5 | Recuperar un adjunto después de una interrupción y revisar páginas y legibilidad. |
+| Acceso, continuidad y soporte | 3 | 9 | Verificar permisos y ensayar recuperación de red, energía y respaldos. |
+
+La observación reportada sustenta los criterios de caja y cocina. Los
+tiempos, dispositivos y condiciones de carga se deben contrastar en el
+local. Los cortes y restauraciones se documentan como escenarios de
+prueba propuestos en el catálogo y el registro de riesgos.
 
 ## Advertencia sobre el estado del contenido
 

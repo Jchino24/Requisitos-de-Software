@@ -36,7 +36,11 @@ E-ENT2-18/19 & I-ENT2-18/19 & R-ENT2-10/11 & RF-P16 & RE-05/20 & V-ENT2-10/11; v
 E-ENT2-22 & I-ENT2-22 & R-ENT2-12 & RF-P17; RNF-P06 & RE-15/36 & V-ENT2-12; abrir sustento correcto. \\
 E-ENT2-24 & I-ENT2-24 & R-ENT2-13/14 & RF-P20; RNF-P08 & RE-06/16 & V-ENT2-13/14; rechazo y ajuste trazable. \\
 E-ENT2-01/03 & I-ENT2-01/03 & R-ENT2-01 & RF-P19; RNF-P01/05 & RE-07/26 & Matriz de permisos y consulta remota. \\
-E-OBS-03/05 & I-OBS-03/05 & R-OBS-04 & RNF-P04/07 & RE-10/23 & Medición separada y prueba táctil. \\
+E-OBS-03/05 & I-OBS-03/05 & R-OBS-04 & RNF-P04/07/15 & RE-10/23 & Medir captura, envío y cocción por separado. \\
+E-OBS-02/04; E-ENT2-06 & I-OBS-02/04 & R-OBS-02/03 & RF-P21/24/25; RNF-P14/16 & RE-22/39 & Comparar pedido con comanda y probar lectura en cocina. \\
+E-ENT2-16/24 & I-ENT2-16/24 & R-ENT2-08/09 & RF-P12/30; RNF-P20 & RE-16/42 & Interrumpir recálculo y comprobar importes consistentes. \\
+E-ENT2-22/25 & I-ENT2-22/25 & R-ENT2-12/15 & RF-P17/34; RNF-P25/28 & RE-36/43 & Probar carga interrumpida y legibilidad tras compresión. \\
+E-ENT2-01/02 & I-ENT2-01/02 & R-ENT2-01 & RF-P36; RNF-P30/32 & RE-34/44 & Simular pérdida de red y restaurar copia. Escenarios técnicos propuestos. \\
 \end{longtable}}
 
 \subsection{Inconsistencias detectadas y efecto de la corrección}
@@ -54,7 +58,8 @@ C-01 & E-PRE-05 usa la palabra ventas para explicar reparto de compras. & I-PRE-
 C-02 & F-02 conserva cinco días fijos; E-ENT2-14 excluye jornadas no trabajadas. & R-ENT2-07 y RF-P11 usan jornadas efectivas. R-PRE-02 conserva total y se prueba con cuatro jornadas. & Revisar diagrama de prorrateo, RNF-P03, RE-02 y prueba V-ENT2-07; S/500 se reparte S/125 por jornada. \\
 C-03 & BAI, intereses y clasificación NIIF 18 aparecen sin plantilla contable aprobada. & RF-P15 remite a plantilla y reglas validadas; el prototipo omite utilidad e impuestos ficticios. & Revisar R-PRE-06/08, RF-P16, diagrama de cierre y RE-04/05; comparar con caso del contador. \\
 C-04 & La interfaz anterior mostraba reparto de cinco días, IGV y estado SUNAT como si fueran definitivos. & Pantallas v2 separan lo demostrado de lo pendiente y muestran el flujo pedido-comanda-venta. & Revisar RF-P01/02/03/10/11/15 y RE-09; ejecutar recorrido de demostración. \\
-C-05 & La carta comercial permite consultar la oferta y contactar al negocio. Faltaba explicar su relación con Caja. & La versión \RPVersion{} incorpora BM-01 y CP-01, adopta la marca y demuestra un pedido externo aceptado en Caja. & Revisar RF-P03/07 y RE-11. Contrastar una consulta sin pedido con un pedido aceptado que cruza el corte. \\
+C-05 & La carta comercial permite consultar la oferta y contactar al negocio. Faltaba explicar su relación con Caja. & La versión 5 incorpora BM-01 y CP-01, adopta la marca y demuestra un pedido externo aceptado en Caja. & Revisar RF-P03/07 y RE-11. Contrastar una consulta sin pedido con un pedido aceptado que cruza el corte. \\
+C-06 & El catálogo inicial agrupaba la agilidad del flujo y tenía pocos criterios de calidad por segmento. & La versión 6 separa captura, envío y consulta de cierre. Agrega pruebas de fidelidad, integridad, continuidad y recuperación junto con sus fuentes. & Mantener IDs existentes. Revisar RNF-P04/07/14/15/33 y RE-10/22. Medir en el local antes de aprobar umbrales. \\
 \end{longtable}}
 
 \paragraph{Regla para futuras modificaciones.} Al cambiar un dato E se
@@ -62,4 +67,4 @@ revisarán sus inferencias I, todos los requisitos R y RF-P/RNF-P afectados,
 pruebas V, riesgos RE, diagramas e interfaces. El registro de cambios debe
 conservar fecha, responsable, motivo, versión anterior, versión nueva,
 decisión de Jerry o del contador cuando corresponda y evidencia de la prueba.
-Las filas C-01 a C-05 registran cambios documentales y decisiones a validar.
+Las filas C-01 a C-06 registran cambios documentales y decisiones a validar.
