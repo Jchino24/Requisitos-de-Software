@@ -13,19 +13,21 @@
 #       make distclean  borra auxiliares y los PDF generados
 # ---------------------------------------------------------------------------
 MAIN     := Requisitos_RedPepper
+CATALOG  := Catalogo_Priorizado_RedPepper
+CATALOG_PARTS := Requisitos_Funcionales_RedPepper \
+                 Requisitos_No_Funcionales_RedPepper Riesgos_Educcion_RedPepper
 LATEXDIR := documento
 OUTDIR   := pdf
 SECDIR   := $(OUTDIR)/secciones
 
 # Orden y nombre de las secciones (prefijo numérico = orden de lectura)
-SECTIONS := 01-educcion 02-ilacion 03-especificacion 04-diagramas 05-interfaces 06-riesgos
+SECTIONS := 01-educcion 02-ilacion 03-especificacion 04-diagramas 05-interfaces 06-riesgos 07-control
 
 # Diagramas: fuentes TikZ -> PNG de 300 dpi
 DIAGDIR  := diagramas
 DIAGSRC  := $(DIAGDIR)/fuentes
 DIAGRAMS := 01-venta-mostrador 02-abastecimiento-prorrateo \
-            03-cierre-mensual-niif18 04-proceso-general \
-            06-gestion-riesgos
+            03-cierre-mensual-niif18 04-proceso-general
 
 LATEX := latexmk -pdf -interaction=nonstopmode -halt-on-error
 
@@ -38,11 +40,23 @@ ifneq (,$(wildcard $(TINYTEX)/latexmk))
   endif
 endif
 
-.PHONY: all build general secciones diagramas riesgos check clean distclean
+.PHONY: all build general secciones catalogo diagramas check clean distclean
 
 all: build
 
-build: general secciones
+build: general secciones catalogo
+
+# --- Catálogo conjunto y tres documentos independientes ------------------
+catalogo:
+	@command -v latexmk >/dev/null 2>&1 || { \
+	  echo "ERROR: no se encontro latexmk. Instala TeX Live o define TINYTEX=/ruta/bin"; \
+	  exit 1; }
+	@mkdir -p $(OUTDIR)
+	@for d in $(CATALOG) $(CATALOG_PARTS); do \
+	  ( cd $(LATEXDIR) && $(LATEX) $$d.tex ) || exit 1; \
+	  cp -f $(LATEXDIR)/$$d.pdf $(OUTDIR)/$$d.pdf || exit 1; \
+	done
+	@echo "Listo: catálogo conjunto y tres documentos independientes en $(OUTDIR)/"
 
 # --- Documento completo -----------------------------------------------------
 general:
@@ -79,15 +93,17 @@ diagramas:
 	done
 	@echo "Listo: PNG de 300 dpi en $(DIAGDIR)/"
 
-# --- Registro de riesgos (CSV -> tablas LaTeX y resumen Markdown) -----------
-riesgos:
-	@command -v python3 >/dev/null 2>&1 || { echo "ERROR: falta python3"; exit 1; }
-	python3 scripts/generar_riesgos.py
-
 # --- Verificacion -----------------------------------------------------------
 check:
 	@test -s $(OUTDIR)/$(MAIN).pdf || { echo "FALLO: falta el PDF general"; exit 1; }
+	@test -s $(OUTDIR)/$(CATALOG).pdf || { echo "FALLO: falta el catálogo independiente"; exit 1; }
+	@for d in $(CATALOG_PARTS); do \
+	  test -s $(OUTDIR)/$$d.pdf || { echo "FALLO: falta $$d.pdf"; exit 1; }; \
+	  ! grep -qE "^!" $(LATEXDIR)/$$d.log || { echo "FALLO: errores en $$d.log"; exit 1; }; \
+	  ! grep -qi "undefined references" $(LATEXDIR)/$$d.log || { echo "FALLO: referencias rotas en $$d.log"; exit 1; }; \
+	done
 	@! grep -qE "^!" $(LATEXDIR)/$(MAIN).log || { echo "FALLO: errores en el log general"; exit 1; }
+	@! grep -qE "^!" $(LATEXDIR)/$(CATALOG).log || { echo "FALLO: errores en el catálogo"; exit 1; }
 	@for s in $(SECTIONS); do \
 	  test -s $(SECDIR)/$$s.pdf || { echo "FALLO: falta $(SECDIR)/$$s.pdf"; exit 1; }; \
 	  ! grep -qE "^!" $(LATEXDIR)/sec-$$s.log || { echo "FALLO: errores en sec-$$s.log"; exit 1; }; \
@@ -99,10 +115,12 @@ check:
 
 # --- Limpieza ---------------------------------------------------------------
 clean:
-	cd $(LATEXDIR) && latexmk -c $(MAIN).tex $(foreach s,$(SECTIONS),sec-$(s).tex)
+	cd $(LATEXDIR) && latexmk -c $(MAIN).tex $(CATALOG).tex $(foreach d,$(CATALOG_PARTS),$(d).tex) $(foreach s,$(SECTIONS),sec-$(s).tex)
 
 distclean:
-	cd $(LATEXDIR) && latexmk -C $(MAIN).tex $(foreach s,$(SECTIONS),sec-$(s).tex)
+	cd $(LATEXDIR) && latexmk -C $(MAIN).tex $(CATALOG).tex $(foreach d,$(CATALOG_PARTS),$(d).tex) $(foreach s,$(SECTIONS),sec-$(s).tex)
 	cd $(DIAGSRC) && latexmk -C $(foreach d,$(DIAGRAMS),$(d).tex)
 	rm -rf $(SECDIR)
 	rm -f $(OUTDIR)/$(MAIN).pdf
+	rm -f $(OUTDIR)/$(CATALOG).pdf
+	@for d in $(CATALOG_PARTS); do rm -f $(OUTDIR)/$$d.pdf; done

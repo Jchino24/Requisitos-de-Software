@@ -1,111 +1,57 @@
-% =====================================================================
-%  interfaces.tex
-%  Interfaces de usuario (v3): arquitectura modular con branding oficial
-%  RED PEPPER (#FF3131, #F64301, #1F6636), separación cliente/equipo,
-%  fotografía WebP y componentes reutilizables accesibles WCAG 2.2 AA.
-% =====================================================================
-
+% Capturas reproducibles del prototipo local en ../prototipo/index.html.
 \FloatBarrier
-\section{Interfaces de usuario}
+\section{Interfaces de usuario y demostración}
 \label{sec:interfaces}
+\noindent{\small\textbf{Versión 3} \textperiodcentered{} prototipo con la identidad de Red Pepper.}\par\vspace{0.5em}
 
-\noindent{\small\textbf{Versión 3} \textperiodcentered{} plataforma web modular implementada en \texttt{prototipo/} (\texttt{core/}, \texttt{components/} y \texttt{apps/} sin dependencias externas) con identidad oficial \textbf{RED PEPPER — Sánguches, Salchipapas \& Más}, sujeta a validación final con el interesado.}\par\vspace{0.5em}
-
-En esta versión se reorganiza el prototipo en \textbf{subaplicaciones
-desacopladas} que separan la \textbf{experiencia pública del cliente}
-(navegación limpia de cuatro destinos, fotografía gastronómica en formato
-WebP y seguimiento en vivo) de los \textbf{portales internos del equipo}
-(\textbf{mostrador POS}, \textbf{cocina KDS}, \textbf{gerencia / NIIF 18} y
-\textbf{guía de marca interna}). Todos los componentes consumen tokens
-centralizados en \texttt{prototipo/src/styles/tokens.css} con la paleta
-oficial Rojo Brillante (\texttt{\#FF3131}), Naranja Vivo (\texttt{\#F64301})
-y Verde Oscuro (\texttt{\#1F6636}), calibrada para cumplir contraste WCAG 2.2 AA
-(\texttt{\#D91B1B} en botones primarios con texto blanco, \texttt{\#1F6636} en
-disponibilidad y estados listos), cifras tabulares monoespaciadas y modales
-accesibles en lugar de diálogos nativos del navegador.
-
-\paragraph{Evolución respecto a las versiones anteriores.} Respecto a v1 y v2,
-la v3 incorpora: (i) separación estricta entre la barra pública del comensal
-y el acceso interno del personal; (ii) reducción de saturación visual a un
-máximo de cuatro acciones principales por barra y revelación progresiva en
-detalles de plato y costos indirectos; (iii) verificación automatizada de
-responsividad desde 320\,px hasta 1920\,px (\texttt{scripts/qa\_verify.mjs})
-con objetivos táctiles mínimos de 44\,px / 48\,px en POS; y (iv) documentación
-técnica trazable en \texttt{docs/}. Los importes iniciales corresponden a un
-escenario de demostración local y no sustituyen un backend transaccional ni
-registros contables reales.
-
-\subsection{Lado del cliente y atención en mostrador}
-\label{subsec:interfaces-cliente-pos}
+El archivo \texttt{prototipo/index.html} se puede abrir localmente en un
+navegador. Permite armar un borrador con cremas, confirmar, consultar la
+comanda, marcarla lista, simular compras y revisar el historial. Usa el
+logotipo de la carta pública y la paleta BM-01. Los precios y la
+disponibilidad son ejemplos. Los datos quedan en el navegador y los
+cobros y cierres oficiales se realizan fuera de la demostración.
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{01-cliente-carta-pedido.png}
-  \caption{Interfaz 1 (v3): portal público del cliente — marca oficial
-  RED PEPPER, carta digital con fotografía WebP, buscador, selección de
-  canal, personalización de cremas y seguimiento en vivo (\emph{Pendiente}
-  $\rightarrow$ \emph{En preparación} $\rightarrow$ \emph{Listo}, conforme a
-  R-OBS-03 y R-ENT2-17).}
-  \label{fig:cliente-carta}
-\end{figure}
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{02-pos-mostrador.png}
-  \caption{Interfaz 2 (v3): terminal interno de mostrador POS táctil.
-  Controles con altura mínima de 48\,px (RNF-05 / R-ENT2-02), edición previa
-  a la confirmación (R-OBS-04), bloqueo de productos agotados (R-ENT2-05) y
-  confirmación modal de cierre de jornada (RF-03).}
+  \includegraphics[width=\linewidth]{02-pos-mostrador.png}
+  \caption{Caja (v3). Categorías de ejemplo, borrador editable, cremas,
+  canal del pedido aceptado y producto agotado identificado. Al confirmar
+  se genera una comanda. RF-P01/02/03/05.}
   \label{fig:pos}
 \end{figure}
 
-\subsection{Lado de cocina (KDS)}
-\label{subsec:interfaces-cocina}
-
 \begin{figure}[H]
   \centering
-  \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{03-cocina-comandas.png}
-  \caption{Interfaz 3 (v3): monitor de comandas en cocina (KDS) y control
-  rápido de stock. Refleja preparación al instante sin precocidos
-  (E-OBS-02 / E-ENT1-03), transiciones autorizadas de estado (R-OBS-03) y
-  cambio inmediato de disponibilidad sincronizado con Cliente y POS
-  (R-ENT1-02).}
-  \label{fig:cocina-kds}
+  \includegraphics[width=\linewidth]{03-comandas-cocina.png}
+  \caption{Cocina (v3). La comanda conserva el identificador y muestra
+  producto, cantidad, cremas y canal. RF-P02 y R-OBS-03.}
+  \label{fig:cocina}
 \end{figure}
 
-\subsection{Lado de administración y contabilidad}
-\label{subsec:interfaces-admin}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{04-compras.png}
+  \caption{Compras (v3). La modalidad semanal muestra las cuotas por
+  jornada y conserva el total. La modalidad adicional usa toda la compra
+  en su fecha. RF-P10/11 y RNF-P03.}
+  \label{fig:compras}
+\end{figure}
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=\linewidth,height=0.75\textheight,keepaspectratio]{04-admin-dashboard-margen.png}
-  \caption{Interfaz 4 (v3): panel gerencial de margen bruto diario y
-  prorrateo (ACT-0001). Calcula el margen diario (RF-08 / R-PRE-04),
-  permite alternar jornadas hábiles y feriados conforme a P-14
-  (R-ENT2-07), desglosa ventas por canal (R-ENT2-17) y muestra el ranking
-  de carta incluyendo productos con cero ventas (R-ENT1-04).}
+  \includegraphics[width=\linewidth]{01-dashboard-margen.png}
+  \caption{Reportes (v3). Muestra ventas confirmadas con su detalle y
+  canal. Identifica las decisiones pendientes para el reporte mensual y
+  los permisos. Demostración parcial de RF-P08/15/19.}
   \label{fig:dashboard}
 \end{figure}
 
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=\linewidth,height=0.75\textheight,keepaspectratio]{05-admin-abastecimiento-carta.png}
-  \caption{Interfaz 5 (v3): gestión de abastecimiento, carta y auditoría
-  inmutable. Permite registrar compras con validación (R-ENT2-16), corregir
-  importes mediante modal accesible con motivo obligatorio (R-ENT2-08), dar
-  de alta o editar precios preservando historial (R-PRE-12 / R-PRE-13) y
-  consultar la bitácora (RF-20 / RNF-02).}
-  \label{fig:admin-operaciones}
-\end{figure}
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=\linewidth,height=0.76\textheight,keepaspectratio]{06-admin-cierre-niif18-sunat.png}
-  \caption{Interfaz 6 (v3): cierre mensual NIIF 18, reglas tributarias y
-  repositorio SUNAT. Separa Resultado Operativo, Gastos Financieros y BAI
-  (RF-10 a RF-14), implementa la autorización de Jerry sobre reglas
-  propuestas por el contador (R-ENT2-10), aplica bloqueo de periodo cerrado
-  con modal de nota de ajuste (RNF-07 / R-ENT2-14) y filtra comprobantes
-  con hash SHA-256 (RF-16 / RNF-08).}
-  \label{fig:admin-contabilidad}
-\end{figure}
+\paragraph{Recorrido de demostración.} En Caja se agrega un producto
+disponible, se eligen las cremas y se confirma el borrador. Cocina recibe
+una comanda con el mismo ID y permite marcarla lista. Reportes muestra una
+venta con ese ID, canal, detalle e importe. En Compras se selecciona
+\emph{semanal} o \emph{adicional del día}; la primera presenta una cuota
+orientativa según jornadas ingresadas y la segunda asigna el total a la
+fecha. La interfaz avisa que calendario, política de costo, comprobantes y
+reglas fiscales aún requieren validación. Este recorrido ilustra la
+trazabilidad RF-P01/02/03/10/11 y los riesgos RE-01/02/21/34.

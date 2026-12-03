@@ -28,7 +28,7 @@ Figura~\ref{fig:abastecimiento} describe el abastecimiento y el prorrateo:
 la compra registrada se clasifica como semanal o adicional y sigue caminos
 de costo distintos antes de adjuntar el comprobante. La
 Figura~\ref{fig:cierre-mensual} presenta el cierre mensual, desde la
-consolidación del margen bruto hasta la generación del reporte NIIF 18.
+consolidación del margen bruto hasta el reporte con la plantilla aprobada.
 Finalmente, la Figura~\ref{fig:proceso-general} resume el negocio en tres
 fases encadenadas y remite a las figuras anteriores para el detalle.
 
@@ -55,20 +55,18 @@ identifica como pendientes de validación con Jerry y con el contador
   \caption{Diagrama 2: abastecimiento y prorrateo. Tras registrar la compra
   se decide su tipo: la adicional se imputa al 100\,\% en la fecha de
   compra y la semanal se prorratea entre jornadas hábiles efectivas. En
-  ambos casos se adjunta el comprobante, se calcula su hash SHA-256 —que
-  verifica integridad, no cifra—, se cifra el archivo y se vincula al
-  egreso.}
+  ambos casos se adjunta el comprobante si está disponible y se comprueba
+  que pueda recuperarse desde el egreso vinculado.}
   \label{fig:abastecimiento}
 \end{figure}
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=\linewidth]{03-cierre-mensual-niif18.png}
-  \caption{Diagrama 3: cierre mensual NIIF 18. Del margen bruto mensual se
-  restan los costos indirectos fijos y se obtiene el resultado operativo;
-  luego se deducen los gastos financieros para llegar al BAI, el contador
-  valida las reglas tributarias, se calcula el impuesto a la renta y se
-  llega al resultado neto, que alimenta el reporte NIIF 18.}
+  \caption{Diagrama 3: cierre mensual propuesto. El sistema aplica la regla
+  fiscal aprobada y vigente para el periodo. Si falta una regla, avisa y
+  suspende ese cálculo. El contador propone la regla, Jerry autoriza su
+  activación y el reporte usa la plantilla aprobada para el negocio.}
   \label{fig:cierre-mensual}
 \end{figure}
 

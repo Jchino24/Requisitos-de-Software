@@ -1,0 +1,83 @@
+\section{Valoración y tratamiento de los riesgos}
+\label{sec:valoracion-riesgos}
+La valoración siguiente es una \textbf{estimación inicial del equipo}, no una
+medición de incidentes ni una aprobación de Jerry. Para cada evento, la
+amenaza es la condición que puede materializarlo y la vulnerabilidad es la
+regla o control aún no definido que permite el daño. La probabilidad (P) y el
+impacto (I) usan una escala ordinal de 1 (bajo), 2 (medio) y 3 (alto). El
+índice es P$\times$I: 1--2, seguimiento; 3--4, tratamiento planificado;
+6--9, tratamiento prioritario. Se asigna P=2 a escenarios plausibles sin
+frecuencia observada, P=3 a contradicciones ya documentadas y P=1 a eventos
+que requieren una condición excepcional. El impacto se estima según pérdida
+de ventas, integridad de resultados, continuidad y posibilidad de auditoría.
+Antes de convertir estos valores en línea base, Jerry, caja, cocina, el
+contador y el equipo técnico deben revisar las suposiciones pertinentes.
+
+{\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{longtable}{L{1.15cm} L{2.2cm} L{4.1cm} L{0.55cm} L{0.55cm} L{0.75cm} L{4.3cm}}
+\caption{Valoración provisional de los 50 eventos: activo, amenaza, vulnerabilidad y tratamiento.}\label{tab:valoracion-riesgos}\\
+\toprule
+\textbf{ID} & \textbf{Activo} & \textbf{Amenaza / vulnerabilidad} & \textbf{P} & \textbf{I} & \textbf{P$\times$I} & \textbf{Tratamiento propuesto y prioridad} \\
+\midrule\endfirsthead
+\toprule
+\textbf{ID} & \textbf{Activo} & \textbf{Amenaza / vulnerabilidad} & \textbf{P} & \textbf{I} & \textbf{P$\times$I} & \textbf{Tratamiento propuesto y prioridad} \\
+\midrule\endhead
+\bottomrule\endfoot
+RE-01 & Ingresos y margen & Término contradictorio; objeto del prorrateo sin acuerdo. & 3 & 3 & 9 & Prioritaria: acta con Jerry y caso de cálculo aprobado. \\
+RE-02 & Cuotas semanales & Feriado o cierre; calendario de jornadas indefinido. & 3 & 3 & 9 & Prioritaria: calendario validado y prueba de cuatro jornadas. \\
+RE-03 & Margen bruto & Dos bases de costo; política de imputación indefinida. & 3 & 3 & 9 & Prioritaria: conciliación con contador y exclusión de doble costo. \\
+RE-04 & Estado mensual & Subtotales ambiguos; plantilla contable no aprobada. & 3 & 3 & 9 & Prioritaria: plantilla y ejemplo firmados por contador y Jerry. \\
+RE-05 & Cálculo fiscal & Tasa o régimen supuesto; regla vigente no documentada. & 3 & 3 & 9 & Prioritaria: bloquear cálculo sin regla aprobada y probar vigencia. \\
+RE-06 & Cierre y ventas & Corrección posterior; estados y ajuste sin definición. & 3 & 3 & 9 & Prioritaria: matriz de estados y prueba de ajuste autorizado. \\
+RE-07 & Datos sensibles & Acceso remoto; matriz de permisos ausente. & 3 & 3 & 9 & Prioritaria: acordar permisos y probar accesos permitidos/denegados. \\
+RE-08 & Pedidos & Producto agotado; responsable de disponibilidad indefinido. & 2 & 3 & 6 & Prioritaria: asignar responsable y probar pedido en curso. \\
+RE-09 & Alcance del sistema & Expectativa de emisión SUNAT; frontera de integración ambigua. & 2 & 2 & 4 & Planificada: fijar alcance documental y revisar prototipo. \\
+RE-10 & Tiempo de atención & Espera atribuida al sistema; etapas sin medición. & 2 & 2 & 4 & Planificada: medir captura, envío y preparación por separado. \\
+RE-11 & Corte diario & Consulta o pedido tardío; fecha y estado de registro sin regla. & 2 & 3 & 6 & Prioritaria: distinguir consulta de pedido aceptado y probar el corte. \\
+RE-12 & Cobro al cliente & Precio cambia durante borrador; fijación no definida. & 2 & 3 & 6 & Prioritaria: probar cambio simultáneo y fijar momento de precio. \\
+RE-13 & Comanda & Agotado durante pedido; reserva no definida. & 2 & 2 & 4 & Planificada: definir confirmación y resolución con cocina. \\
+RE-14 & Costo semanal & Factura mixta; desglose personal sin control. & 2 & 3 & 6 & Prioritaria: rechazar o desglosar con autorización. \\
+RE-15 & Comprobantes & Datos discordantes; conciliación con factura ausente. & 2 & 2 & 4 & Planificada: validar campos y marcar discrepancias. \\
+RE-16 & Cierre mensual & Compra corregida; bloqueo de periodo ambiguo. & 2 & 3 & 6 & Prioritaria: probar corrección abierta y rechazo cerrado. \\
+RE-17 & Sustento mensual & Resumen sin detalle; navegación a partidas ausente. & 2 & 2 & 4 & Planificada: revisar reporte con contador y enlazar egresos. \\
+RE-18 & Ranking de carta & Cambio de nombre; identidad histórica inestable. & 2 & 2 & 4 & Planificada: usar ID estable y probar cambio de carta. \\
+RE-19 & Ingresos netos & Devolución parcial; efecto contable sin regla. & 2 & 3 & 6 & Prioritaria: acordar y probar devolución total/parcial. \\
+RE-20 & Reglas fiscales & Propuesta sin aprobación; activación prematura. & 2 & 3 & 6 & Prioritaria: bloquear activación y registrar aprobación. \\
+RE-21 & Ventas y comandas & Doble clic; reintento sin idempotencia. & 2 & 3 & 6 & Prioritaria: ID de operación y prueba de reenvío. \\
+RE-22 & Pedido de cocina & Pantalla/impresora falla; recepción no confirmada. & 2 & 3 & 6 & Prioritaria: acuse visible y reenvío sin duplicar. \\
+RE-23 & Pedido y cobro & Toque errado; revisión antes de confirmar insuficiente. & 2 & 2 & 4 & Planificada: prueba táctil con usuarios y confirmación. \\
+RE-24 & Venta cobrada & Reinicio de caja; estado de transacción desconocido. & 2 & 3 & 6 & Prioritaria: recuperar por ID y conciliar cobro. \\
+RE-25 & Auditoría & Sesión compartida; identidad del operador incierta. & 2 & 3 & 6 & Prioritaria: cuentas personales y bloqueo por inactividad. \\
+RE-26 & Información gerencial & Chef con rol amplio; mínimo privilegio sin matriz. & 2 & 2 & 4 & Planificada: probar permisos del rol cocina. \\
+RE-27 & Pedido concurrente & Dos cajas editan; control de versiones ausente. & 2 & 3 & 6 & Prioritaria: prueba concurrente y regla de conflicto. \\
+RE-28 & Jornada & Reloj local errado; fuente de tiempo sin definir. & 2 & 2 & 4 & Planificada: fijar zona horaria y probar límite de corte. \\
+RE-29 & Atención de caja & Pantalla falla; recuperación de borrador incierta. & 2 & 2 & 4 & Planificada: prueba de cambio de equipo. \\
+RE-30 & Gastos & Comprobante duplicado; deduplicación ausente. & 2 & 3 & 6 & Prioritaria: alerta por datos de factura y revisión humana. \\
+RE-31 & Continuidad de ventas & Corte eléctrico; contingencia manual no acordada. & 2 & 3 & 6 & Prioritaria: procedimiento de caja y conciliación de retorno. \\
+RE-32 & Integridad de venta & Microcorte; estado de escritura no observable. & 2 & 3 & 6 & Prioritaria: prueba de corte en cada paso e ID único. \\
+RE-33 & Equipo crítico & Sobretensión; protección y sustitución no verificadas. & 1 & 3 & 3 & Planificada: inventario, protección y restauración de equipo. \\
+RE-34 & Operación y consulta & Internet local cae; modalidad sin red no decidida. & 2 & 3 & 6 & Prioritaria: decisión de continuidad con Jerry y ensayo. \\
+RE-35 & Ingresos & Red intermitente; reintentos sin deduplicación. & 2 & 3 & 6 & Prioritaria: prueba de reintento e idempotencia. \\
+RE-36 & Archivo de sustento & Corte en carga; integridad de adjunto no verificada. & 2 & 2 & 4 & Planificada: estado incompleto y comprobación de archivo. \\
+RE-37 & Reporte remoto & Conexión lenta; versión de cierre no visible. & 2 & 2 & 4 & Planificada: mostrar periodo/versión y comparar consultas. \\
+RE-38 & Acceso al servicio & Ruta del proveedor cambia; chequeo de red insuficiente. & 1 & 3 & 3 & Planificada: verificar servicio real antes de confirmar. \\
+RE-39 & Comanda & Wi-Fi de cocina cae; monitoreo extremo a extremo ausente. & 2 & 3 & 6 & Prioritaria: acuse caja-cocina y contingencia. \\
+RE-40 & Corte temporal & Sincronización tardía; orden y horas sin política. & 2 & 3 & 6 & Prioritaria: reglas de captura/sincronización y prueba de cierre. \\
+RE-41 & Servicio de ventas & Servidor cae; continuidad no diseñada ni confirmada. & 2 & 3 & 6 & Prioritaria: definir contingencia y simular indisponibilidad. \\
+RE-42 & Pedido, venta y comanda & Fallo parcial; atomicidad o compensación ausente. & 2 & 3 & 6 & Prioritaria: prueba de fallo entre escrituras. \\
+RE-43 & Datos y adjuntos & Disco lleno; alerta y rechazo explícito ausentes. & 2 & 3 & 6 & Prioritaria: umbral de capacidad y prueba de espacio insuficiente. \\
+RE-44 & Respaldo & Copia incompleta; restauración no comprobada. & 2 & 3 & 6 & Prioritaria: restauración de muestra con base y adjuntos. \\
+RE-45 & Cierre revisado & Restauración antigua; pérdida tolerable no acordada. & 2 & 3 & 6 & Prioritaria: definir recuperación y conciliación. \\
+RE-46 & Datos históricos & Despliegue cambia reglas; migración no probada. & 2 & 3 & 6 & Prioritaria: datos de referencia, migración y reversión. \\
+RE-47 & Cuenta de aprobación & Credencial robada; revocación/alerta no definida. & 2 & 3 & 6 & Prioritaria: autenticación, revocación y auditoría. \\
+RE-48 & Equipo del contador & Archivo dañino; validación de contenido insuficiente. & 2 & 2 & 4 & Planificada: validar tipo real y abrir en entorno aislado. \\
+RE-49 & Evidencia de cambios & Registro alterado; auditoría independiente ausente. & 1 & 3 & 3 & Planificada: restringir privilegios y reconstruir cambios. \\
+RE-50 & Resultado fiscal & Caché antigua; versión de regla no visible. & 2 & 3 & 6 & Prioritaria: invalidar caché y comparar versiones. \\
+\end{longtable}}
+
+\paragraph{Revisión de las estimaciones.} El índice ordena el trabajo del
+equipo, pero no es una probabilidad estadística. Una vez acordadas la
+arquitectura, la política de cortes y las reglas contables, se actualizarán
+P, I, responsable, estado y fecha en el control de cambios. Los eventos con
+índice 6--9 deben tener una prueba o decisión antes de aprobar el requisito
+relacionado; los demás se revisarán en cada cambio de alcance.

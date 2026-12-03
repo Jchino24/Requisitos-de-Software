@@ -1,0 +1,48 @@
+\section*{Red Pepper y alcance del catálogo}
+\addcontentsline{toc}{section}{Red Pepper y alcance del catálogo}
+
+Red Pepper es una marca de sánguches, salchipapas y más. El catálogo de
+Ingeniería de Requisitos cubre la operación interna descrita por Jerry:
+atención en caja, envío de comandas a cocina, registro de compras y
+consulta de resultados. La carta digital, identificada por la marca como
+\emph{Red-Pepper-menu}, se dirige al cliente que consulta la oferta.
+
+\begingroup
+\small
+\begin{tabular}{@{}L{3.2cm} L{11.65cm}@{}}
+\toprule
+\textbf{Referencia} & \textbf{Información que aporta al catálogo} \\
+\midrule
+Educción E-PRE, E-OBS, E-ENT1 y E-ENT2 &
+Necesidades, observaciones y reglas declaradas. Se usan para justificar los
+requisitos y las pruebas de la operación interna. \\
+Marca BM-01 &
+Identidad Red Pepper, descriptor y colores. Se aplica a portadas,
+encabezados y prototipo. Revisión \texttt{479ad66}.
+\href{https://github.com/Quetzalq4321q/red-pepper/blob/479ad66371805fe4bf0098b6a8f9ebad54059408/branding/README.md}{Guía de marca (acceso al repositorio).} \\
+Carta CP-01 &
+Referencia comercial de carta pública, categorías, nombres, precios de
+consulta y contacto por WhatsApp. La interfaz demuestra la consulta de
+la oferta. El momento de registrar el pedido y reconocer la venta se
+define con Jerry. \href{https://nexlabs.net.pe/Red-Pepper-menu/}{Carta pública.} \\
+\bottomrule
+\end{tabular}
+\endgroup
+
+\paragraph{Límite entre la carta y caja.}
+Una consulta o un mensaje iniciado desde la carta conserva su condición
+de contacto hasta verificarse que corresponde a un pedido que el negocio
+acepta. En el prototipo, Caja registra el canal del pedido aceptado y
+confirma la operación. La política de corte y el estado que determina
+cuándo se reconoce la venta siguen pendientes (RF-P03, RF-P07, RE-11).
+
+\paragraph{Cómo leer los requisitos.}
+La especificación comienza con la matriz de origen y continúa con la
+selección de \TotalRF{} requisitos funcionales y \TotalRNF{} no funcionales
+en seis segmentos para orientar la validación. Los códigos
+RF/RNF de F-02 preservan la versión histórica. Los códigos R, RF-P y RNF-P
+recogen la interpretación y la propuesta de trabajo. Los importes de los
+ejemplos y del prototipo son datos de práctica. La oferta y los precios
+comerciales se consultan en la carta vigente.
+
+\clearpage

@@ -1,0 +1,41 @@
+% Catálogo independiente basado en la educción documentada de Red Pepper.
+% Compilar desde documento/: latexmk -pdf Catalogo_Priorizado_RedPepper.tex
+\input{preambulo}
+\hypersetup{pdftitle={Catálogo priorizado de requisitos de Red Pepper},
+  pdfsubject={Requisitos candidatos y eventos de riesgo}}
+
+\input{catalogo/estilo}
+
+\begin{document}
+\RPCabecera{Catálogo priorizado}
+\begin{center}
+  {\LARGE\bfseries Red Pepper: catálogo priorizado de requisitos\par}
+  \vspace{0.3em}
+  {\large Requisitos funcionales, no funcionales y eventos de riesgo\par}
+\end{center}
+
+\section*{Alcance y criterio de lectura}
+Este documento reúne \textbf{\TotalRF{} requisitos funcionales} y
+\textbf{\TotalRNF{} no funcionales} en seis segmentos de operación y
+control. La base incluye E-PRE, E-OBS, E-ENT1 y E-ENT2. Los escenarios
+propuestos de continuidad citan el registro RE. Jerry es la fuente principal de necesidades del negocio;
+los autores indicados son una \textbf{distribución editorial propuesta} para
+revisión del grupo, no una constancia de participación individual. El actor
+es un rol que usa o recibe el resultado del sistema. Cada requisito continúa
+como candidato hasta que Jerry y, cuando corresponda, el contador aprueben
+las reglas abiertas. P1 indica prioridad para el flujo esencial; P2, para
+la consulta y el control posterior. La prioridad es propuesta del equipo.
+Los códigos RF-P y RNF-P identifican este catálogo priorizado y no sustituyen
+los códigos RF y RNF del documento principal antes de una conciliación formal.
+
+La \href{https://nexlabs.net.pe/Red-Pepper-menu/}{carta pública}
+complementa el contexto comercial. El caso RF-P03 distingue la consulta de
+un pedido externo aceptado y confirmado. La columna \emph{Verificación}
+indica qué observar durante la prueba y qué decisiones requieren validación.
+
+\input{catalogo/funcionales}
+\input{catalogo/no_funcionales}
+\input{catalogo/riesgos}
+\input{catalogo/valoracion_riesgos}
+\input{catalogo/control_y_trazabilidad}
+\end{document}

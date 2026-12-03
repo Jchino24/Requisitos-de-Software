@@ -1,30 +1,35 @@
 % =====================================================================
 %  Requisitos_RedPepper.tex — documento maestro
-%  Compila el PDF general: portada, índice y las cuatro secciones.
+%  Compila el catálogo integral: portada, índice y todas las secciones.
 %  Compilar con: latexmk -pdf Requisitos_RedPepper.tex  (desde documento/)
 % =====================================================================
 \input{preambulo}
+\input{catalogo/estilo}
+\hypersetup{pdftitle={RedPepper - Catalogo integral de requisitos},
+  pdfsubject={Educcion, ilacion, especificacion, riesgos y trazabilidad}}
 
 \begin{document}
 
 % ---------------------------------------------------------------------
 % PORTADA
 % ---------------------------------------------------------------------
+\hypersetup{pageanchor=false}
 \begin{titlepage}
   \centering
-  \vspace*{2.0cm}
+  \vspace*{1.4cm}
+  \RPLogo{4.8cm}\par
+  \vspace{1.45cm}
+  {\Huge\bfseries\color{RPVerde} Catálogo integral de requisitos\par}
+  \vspace{.35cm}
+  {\Large Proyecto Red Pepper\par}
 
-  {\Huge\bfseries Proyecto RedPepper\par}
-  \vspace{0.6cm}
-  {\LARGE Documento de Requisitos\par}
-
-  \vspace{2.2cm}
-  \rule{\linewidth}{0.4pt}\par
-  \vspace{0.6cm}
+  \vspace{1.2cm}
+  {\color{RPVerde}\rule{.72\linewidth}{0.55pt}}\par
+  \vspace{0.4cm}
   {\large Ingeniería de Requisitos\par}
   {\large Requisitos y Métodos Formales de Software\par}
-  \vspace{0.6cm}
-  \rule{\linewidth}{0.4pt}\par
+  \vspace{.3cm}
+  {\small Versión de trabajo \RPVersion\par}
 
   \vfill
 
@@ -41,17 +46,21 @@
 
   \vfill
 
-  {\large \today\par}
+  {\large \RPFecha\par}
 \end{titlepage}
+\hypersetup{pageanchor=true}
 
 \tableofcontents
 \newpage
 
+\input{secciones/contexto}
 \input{secciones/educcion}
 \input{secciones/ilacion}
-\input{secciones/especificacion}
+\input{secciones/especificacion-integrada}
 \input{secciones/diagramas}
 \input{secciones/interfaces}
-\input{secciones/riesgos}
+\input{catalogo/riesgos}
+\input{catalogo/valoracion_riesgos}
+\input{catalogo/control_y_trazabilidad}
 
 \end{document}

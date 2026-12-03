@@ -1,6 +1,6 @@
-# Proyecto RedPepper — Documento de Requisitos
+# Red Pepper · Catálogo de requisitos
 
-Documento de ingeniería de requisitos del caso de estudio **RedPepper**
+Documento de ingeniería de requisitos del caso de estudio **Red Pepper**
 (ventas en mostrador, abastecimiento con prorrateo de compras y cierre
 mensual de resultados). El proyecto busca conectar la atención en mostrador
 con el registro de compras y el control de resultados del negocio: registrar
@@ -8,31 +8,66 @@ ventas reales, distribuir compras semanales para el análisis gerencial,
 identificar compras adicionales y consultar información mensual con sus
 comprobantes asociados.
 
-El PDF se genera a partir de LaTeX y reúne la educción, la ilación, la
-especificación de requisitos y los diagramas del proceso de negocio.
+El PDF integral se genera a partir de LaTeX y reúne educción, ilación,
+especificación, requisitos priorizados, diagramas, interfaces, 50 riesgos
+valorados y control de cambios. Cada parte también tiene un PDF independiente.
+La versión 6 agrupa 38 requisitos funcionales y 36 no funcionales por
+segmento junto a la matriz histórica en Especificación. Las decisiones
+pendientes de Jerry y del contador están
+señaladas en las tablas. La [identidad de marca](marca/README.md) y la
+[carta pública](https://nexlabs.net.pe/Red-Pepper-menu/) aportan contexto
+comercial y visual. Caja registra pedidos aceptados. Una consulta de
+carta o un mensaje anterior a la aceptación queda fuera de ventas.
 
 ## Entregables
 
-**Documento completo (105 páginas, A4):**
+**Catálogo integral en un archivo (52 páginas, A4):**
 [pdf/Requisitos_RedPepper.pdf](pdf/Requisitos_RedPepper.pdf)
+
+**Catálogo priorizado conjunto (20 páginas, A4):**
+[pdf/Catalogo_Priorizado_RedPepper.pdf](pdf/Catalogo_Priorizado_RedPepper.pdf).
+Reúne 38 requisitos funcionales y 36 no funcionales, cada uno con actor,
+autores propuestos, base de educción y verificación. Incluye 50 riesgos
+redactados como eventos del negocio y del sistema, con consecuencias y pruebas
+de validación. Cada riesgo tiene activo, amenaza, vulnerabilidad,
+probabilidad, impacto, índice y tratamiento provisional. Las hipótesis
+técnicas se distinguen de los hechos observados.
+Sus identificadores RF-P y
+RNF-P son propios de este catálogo y aún no sustituyen los del documento general.
+
+**Tres documentos independientes con las mismas tablas fuente:**
+
+| Documento | PDF | Páginas |
+|---|---|---|
+| Funcionales (38) | [Requisitos_Funcionales_RedPepper.pdf](pdf/Requisitos_Funcionales_RedPepper.pdf) | 5 |
+| No funcionales (36) | [Requisitos_No_Funcionales_RedPepper.pdf](pdf/Requisitos_No_Funcionales_RedPepper.pdf) | 6 |
+| Riesgos de educción y operación (50 eventos valorados) | [Riesgos_Educcion_RedPepper.pdf](pdf/Riesgos_Educcion_RedPepper.pdf) | 8 |
 
 **Un PDF por sección**, para leer o compartir sin abrir el documento entero:
 
 | Sección | PDF | Páginas |
 |---|---|---|
-| 1. Educción | [01-educcion.pdf](pdf/secciones/01-educcion.pdf) | 32 |
-| 2. Ilación | [02-ilacion.pdf](pdf/secciones/02-ilacion.pdf) | 32 |
-| 3. Especificación | [03-especificacion.pdf](pdf/secciones/03-especificacion.pdf) | 11 |
+| 1. Educción | [01-educcion.pdf](pdf/secciones/01-educcion.pdf) | 6 |
+| 2. Ilación | [02-ilacion.pdf](pdf/secciones/02-ilacion.pdf) | 11 |
+| 3. Especificación y requisitos priorizados | [03-especificacion.pdf](pdf/secciones/03-especificacion.pdf) | 17 |
 | 4. Diagramas | [04-diagramas.pdf](pdf/secciones/04-diagramas.pdf) | 4 |
-| 5. Interfaces | [05-interfaces.pdf](pdf/secciones/05-interfaces.pdf) | 7 |
-| 6. Plan de gestión de riesgos | [06-riesgos.pdf](pdf/secciones/06-riesgos.pdf) | 18 |
+| 5. Interfaces | [05-interfaces.pdf](pdf/secciones/05-interfaces.pdf) | 3 |
+| 6 y 7. Riesgos y valoración | [06-riesgos.pdf](pdf/secciones/06-riesgos.pdf) | 8 |
+| 8. Control y trazabilidad | [07-control.pdf](pdf/secciones/07-control.pdf) | 2 |
 
 Cada sección conserva la numeración del documento general (la sección 2 sigue
 siendo la 2 aunque se abra sola), de modo que las referencias entre secciones
 no se rompen.
 
+**Prototipo navegable:** [prototipo/index.html](prototipo/index.html). Abre el
+archivo en el navegador y recorre Caja, Cocina, Compras y Reportes. Guarda
+solo datos de demostración en el navegador; no procesa cobros ni impuestos.
+Las capturas de los PDF corresponden a esta versión.
+
+**Guía de exposición:** [GUIA_DEFENSA.md](GUIA_DEFENSA.md).
+
 **Fuentes:** [documento/](documento/) · [diagramas/](diagramas/) ·
-[plantillas/](plantillas/)
+[interfaces/](interfaces/) · [prototipo/](prototipo/)
 
 ## Estructura de carpetas
 
@@ -44,21 +79,30 @@ no se rompen.
 ├── documento/                     # FUENTES LaTeX (se compila desde aquí)
 │   ├── preambulo.tex              # Preámbulo común (paquetes, rutas, estilos)
 │   ├── Requisitos_RedPepper.tex   # Maestro: portada + índice + \input de secciones
+│   ├── Catalogo_Priorizado_RedPepper.tex # Catálogo independiente
+│   ├── Requisitos_Funcionales_RedPepper.tex # Solo funciones
+│   ├── Requisitos_No_Funcionales_RedPepper.tex # Solo atributos de calidad
+│   ├── Riesgos_Educcion_RedPepper.tex # Solo eventos de riesgo
+│   ├── catalogo/                 # Tablas reutilizadas en los PDF
+│   │   ├── estilo.tex            # Autores y formato de celdas
+│   │   ├── funcionales.tex       # 38 requisitos funcionales
+│   │   ├── no_funcionales.tex    # 36 requisitos no funcionales
+│   │   ├── riesgos.tex           # 50 eventos de riesgo
+│   │   ├── valoracion_riesgos.tex # Escala y valoración de los 50 riesgos
+│   │   └── control_y_trazabilidad.tex # Recorridos y control de cambios
 │   ├── sec-01-educcion.tex        # Envoltorio: genera el PDF de la sección 1
 │   ├── sec-02-ilacion.tex         # Envoltorio: sección 2
 │   ├── sec-03-especificacion.tex  # Envoltorio: sección 3
 │   ├── sec-04-diagramas.tex       # Envoltorio: sección 4
 │   ├── sec-05-interfaces.tex      # Envoltorio: sección 5
-│   ├── sec-06-riesgos.tex         # Envoltorio: sección 6
+│   ├── sec-06-riesgos.tex         # Envoltorio: secciones 6 y 7
+│   ├── sec-07-control.tex         # Envoltorio: sección 8
 │   └── secciones/                 # CONTENIDO de cada sección
-│       ├── educcion.tex           # Organizaciones, actores, autores, expertos, fuentes y fichas EDU
-│       ├── ilacion.tex            # Fichas de ilación ILA-PRE, OBS, ENT1, ENT2 y RNF
-│       ├── especificacion.tex     # Catálogos RF, RNF (con fichas), y 39 derivados
+│       ├── educcion.tex           # 4 registros y 2 tablas de atribución
+│       ├── ilacion.tex            # Matriz única de 52 cadenas y trazabilidad
+│       ├── especificacion.tex     # Matriz única de 67 requisitos
 │       ├── diagramas.tex          # 4 figuras de proceso + diagrama de clases
-│       ├── interfaces.tex         # Pantallas funcionales del prototipo (v3)
-│       ├── riesgos.tex            # Sección 6: plan de gestión de riesgos
-│       ├── riesgos-macros.tex     # GENERADO: indicadores citados en el texto
-│       └── riesgos-tabla-*.tex    # GENERADO: resumen, registro, top-10 y plan
+│       └── interfaces.tex         # Pantallas del prototipo (v3)
 ├── diagramas/                     # IMÁGENES del documento (PNG 300 dpi, v2)
 │   ├── fuentes/                   # Fuentes TikZ de cada figura + estilo común
 │   │   ├── estilo.tex
@@ -66,49 +110,38 @@ no se rompen.
 │   │   ├── 02-abastecimiento-prorrateo.tex
 │   │   ├── 03-cierre-mensual-niif18.tex
 │   │   ├── 04-proceso-general.tex
-│   │   ├── 06-gestion-riesgos.tex
 │   │   └── 05-diagrama-clases-original.jpg
 │   ├── 01-venta-mostrador.png
 │   ├── 02-abastecimiento-prorrateo.png
 │   ├── 03-cierre-mensual-niif18.png
 │   ├── 04-proceso-general.png
-│   ├── 05-diagrama-clases.png
-│   └── 06-gestion-riesgos.png
-├── .agents/skills/                # 12 Agent Skills universales reutilizables
-├── .stitch/                       # Sistema de diseño semántico Google Stitch
-│   └── DESIGN.md                  # Tokens (#FF3131, #F64301, #1F6636), tipografía y reglas
-├── docs/                          # Auditoría, branding, UX/UI, matriz, WCAG y QA
-│   ├── branding/GUIA_MARCA_RED_PEPPER.md
-│   └── ...                        # 10 informes técnicos y trazables
-├── prototipo/                     # Plataforma web modular (HTML/CSS/JS sin bundler)
-│   ├── index.html                 # Enrutador de portales (Cliente público vs Equipo)
-│   ├── assets/                    # Logotipos SVG + fotografías gastronómicas WebP
-│   └── src/                       # styles/, core/, components/ y apps/
-├── scripts/
-│   ├── qa_verify.mjs              # Suite Chromium CDP multi-viewport, WCAG AA y E2E
-│   └── generar_riesgos.py         # CSV -> tablas LaTeX + resumen Markdown
-├── plantillas/                    # Registro de riesgos editable
-│   ├── registro_riesgos.csv       # Fuente única de verdad (30 riesgos)
-│   ├── registro_riesgos.md        # Resumen legible (generado)
-│   └── registro_riesgos.xlsx      # Plantilla con fórmulas y validaciones (generada)
-├── interfaces/                    # Capturas actualizadas del prototipo (v3)
-│   ├── fuentes/                   # Capturas originales v1 conservadas como referencia
-│   ├── 01-cliente-carta-pedido.png
-│   ├── 02-pos-mostrador.png
-│   ├── 03-cocina-comandas.png
-│   ├── 04-admin-dashboard-margen.png
-│   ├── 05-admin-abastecimiento-carta.png
-│   └── 06-admin-cierre-niif18-sunat.png
-├── CHANGELOG.md                   # Registro interno segmentado por Pull Request
+│   └── 05-diagrama-clases.png
+├── interfaces/                    # Capturas del prototipo navegable (v3)
+│   ├── fuentes/                   # Capturas originales conservadas
+│   ├── 01-dashboard-margen.png   # Reportes sin cifras fiscales supuestas
+│   ├── 02-pos-mostrador.png      # Caja, borrador y confirmación
+│   ├── 03-comandas-cocina.png
+│   └── 04-compras.png
+├── marca/                         # Logotipo público, paleta y fuente
+├── prototipo/
+│   ├── index.html                # Demostración local navegable (v3 modular)
+│   ├── src/                      # core, components, apps y estilos
+│   └── assets/                   # Logotipos SVG y fotografía WebP
+├── .agents/skills/               # 12 skills reutilizables de auditoría y UI
 └── pdf/                           # ENTREGABLES compilados
-    ├── Requisitos_RedPepper.pdf   # Documento completo
+    ├── Requisitos_RedPepper.pdf   # Catálogo integral (52 páginas)
+    ├── Catalogo_Priorizado_RedPepper.pdf # Catálogo priorizado (20 páginas)
+    ├── Requisitos_Funcionales_RedPepper.pdf # Solo funciones (5 páginas)
+    ├── Requisitos_No_Funcionales_RedPepper.pdf # Solo calidad (6 páginas)
+    ├── Riesgos_Educcion_RedPepper.pdf # Riesgos y valoración (8 páginas)
     └── secciones/
         ├── 01-educcion.pdf
         ├── 02-ilacion.pdf
         ├── 03-especificacion.pdf
         ├── 04-diagramas.pdf
         ├── 05-interfaces.pdf
-        └── 06-riesgos.pdf
+        ├── 06-riesgos.pdf
+        └── 07-control.pdf
 ```
 
 Cada carpeta tiene una responsabilidad: `documento/` solo código LaTeX,
@@ -121,15 +154,14 @@ diagramas o el texto por versiones más pulidas, no hay que renombrar rutas.
 
 - **TeX Live** (o TinyTeX) con `pdflatex` y `latexmk`.
 - Paquetes: `babel-spanish`, `csquotes`, `booktabs`, `longtable`, `array`,
-  `geometry`, `hyperref`, `graphicx`, `float`, `placeins`, `lmodern`,
-  `colortbl` y `pdflscape` (páginas horizontales del registro de riesgos).
+  `geometry`, `hyperref`, `graphicx`, `float`, `placeins`, `lmodern`, `xcolor`.
 - Opcional: `cm-super` si se prefiere escalar fuentes Type1 en lugar de
   `lmodern`.
 
 ```bash
 # TinyTeX (sin privilegios de administrador)
 tlmgr install babel-spanish csquotes booktabs longtable array geometry \
-              hyperref graphics float placeins lm hyphen-spanish colortbl pdflscape
+              hyperref graphics float placeins lm hyphen-spanish
 ```
 
 ## Compilación
@@ -137,11 +169,11 @@ tlmgr install babel-spanish csquotes booktabs longtable array geometry \
 Desde la raíz del repositorio, con `make`:
 
 ```bash
-make            # documento completo + los 6 PDF de sección
+make            # catálogo integral + 7 PDF por parte + 4 PDF priorizados
 make general    # solo pdf/Requisitos_RedPepper.pdf
 make secciones  # solo pdf/secciones/*.pdf (compila antes el maestro)
+make catalogo   # catálogo conjunto + funcionales + no funcionales + riesgos
 make diagramas  # regenera los PNG desde las fuentes TikZ (300 dpi)
-make riesgos    # regenera las tablas de la sección 6 desde el CSV
 make check      # verifica PDFs y logs (errores y referencias rotas)
 make clean      # borra auxiliares, conserva los PDF
 make distclean  # borra auxiliares y los PDF generados
@@ -166,7 +198,7 @@ pdflatex -interaction=nonstopmode Requisitos_RedPepper.tex
 
 Las rutas son relativas a `documento/`: el preámbulo se carga con
 `\input{preambulo}`, el contenido con `\input{secciones/...}` y las figuras
-con `\graphicspath{{../diagramas/}}`.
+con `\graphicspath{{../diagramas/}{../interfaces/}}`.
 
 Los envoltorios `sec-0N-*.tex` comparten ese preámbulo y fijan el contador de
 sección para conservar la numeración del maestro. La única referencia
@@ -174,11 +206,10 @@ cruzada entre secciones (`sec:especificacion`) se resuelve con `xr` sobre
 `refs-externas.aux`, un `.aux` filtrado que `make general` genera a partir del
 maestro; por eso `make secciones` compila antes el documento completo.
 
-La compilación es **reproducible**: dos ejecuciones limpias producen los seis
-PDF idénticos byte a byte, de modo que los archivos versionados no generan
+La compilación evita metadatos variables de fecha y ruta, de modo que los PDF versionados no generan
 diffs por fecha. Para verificar el resultado: `make check`.
 
-## Diagramas (v2)
+## Diagramas
 
 Los cuatro diagramas se dibujan con **TikZ**, no con capturas de pantalla: son
 vectoriales, comparten tipografía y paleta con el documento, y se regeneran
@@ -205,42 +236,18 @@ La versión 2 corrige los defectos detectados en la v1:
 - **Diagrama general legible**: se reemplazaron los siete carriles ilegibles
   por tres fases encadenadas, con los roles codificados por color.
 
+La revisión v3 usa la cabecera de marca, separa las ramas de compra y
+documenta el camino de cierre cuando falta una regla fiscal aprobada y
+vigente. Vincula el sustento disponible al egreso y deja la forma de
+validar el archivo a la especificación correspondiente.
+
 ## Interfaces de usuario (v3)
 
-La sección 5 documenta e incluye en `prototipo/` la plataforma web modular
-(**RED PEPPER — Sánguches, Salchipapas & Más**) con tokens centralizados
-([`prototipo/src/styles/tokens.css`](prototipo/src/styles/tokens.css), paleta
-oficial `#FF3131`, `#F64301` y `#1F6636` auditada WCAG 2.2 AA), activos WebP
-optimizados, componentes reutilizables (`core/`, `components/`, `apps/`) y
-separación estricta entre la **experiencia pública del cliente** y los portales
-internos (**Mostrador POS `>= 48 px`**, **Cocina KDS**, **Administración /
-NIIF 18 y SUNAT** y **Guía de Marca Interna**). Las pruebas multi-viewport
-(`320 px` – `1920 px`) y E2E se ejecutan con `node scripts/qa_verify.mjs`. Los
-datos iniciales corresponden a un escenario de demostración local.
-
-## Plan de gestión de riesgos (sección 6)
-
-La sección 6 aplica el proceso del capítulo de referencia —identificar,
-analizar, evaluar y tratar el riesgo en cada etapa de la ingeniería de
-requisitos— al catálogo de RedPepper. Contiene el marco conceptual, veinte
-riesgos del proyecto agrupados en personas, proceso, producto y tecnología,
-la figura del proceso, la plantilla de once columnas, el registro de treinta
-riesgos, el ranking de los diez principales con el cálculo del colchón y el
-plan de mitigación con responsables, disparadores e indicadores de cierre.
-
-Los datos viven en
-[`plantillas/registro_riesgos.csv`](plantillas/registro_riesgos.csv), que es la
-fuente única de verdad. `python3 scripts/generar_riesgos.py` (o `make riesgos`)
-recalcula el índice P-I y la exposición, y regenera las tablas LaTeX, el
-resumen [`plantillas/registro_riesgos.md`](plantillas/registro_riesgos.md) y los
-indicadores que el texto cita. La plantilla
-[`plantillas/registro_riesgos.xlsx`](plantillas/registro_riesgos.xlsx) replica
-el registro con fórmulas, validación de estados y semáforo por índice.
-
-Cifras de la versión 1 (estimaciones preliminares, sujetas a validación): 30
-riesgos, 2 críticos y 7 altos, uno resuelto; exposición total de S/ 135 415;
-colchón bruto de 35,15 jornadas (43,9 % de un cronograma de 80 jornadas) y
-colchón residual de 15,05 jornadas (18,8 %) con la mitigación prevista.
+La sección 5 muestra cuatro pantallas del [prototipo navegable](prototipo/index.html)
+con el logotipo y la paleta de Red Pepper. Caja permite elegir cremas y el
+canal del pedido. Cocina recibe la comanda con el mismo ID que ve Reportes.
+Compras muestra cuotas de ejemplo que conservan el importe original.
+El prototipo guarda datos de demostración en el navegador.
 
 ## Diagrama de clases
 
@@ -270,6 +277,22 @@ relacionado y autores propuestos. La matriz de especificación reúne 20 RF,
 La ilación conserva una tabla de cambios con sus razones. Los actores del
 sistema son roles de uso y no se confunden con los autores del informe.
 
+## Cobertura de la versión 6
+
+| Segmento | Funcionales | No funcionales | Prueba de calidad representativa |
+|---|---:|---:|---|
+| Caja y carta | 7 | 7 | Medir captura táctil y comprobar que un reintento conserve una sola venta. |
+| Cocina y despacho | 4 | 5 | Comparar productos, cantidades y cremas con la comanda. Medir el envío por separado de la preparación. |
+| Compras y costos | 11 | 3 | Conciliar importe, cuotas y reporte después de corregir una compra. |
+| Jornada, reportes y cierre | 9 | 7 | Probar el corte a medianoche y reproducir cifras con su versión de regla. |
+| Comprobantes y sustento | 4 | 5 | Recuperar un adjunto después de una interrupción y revisar páginas y legibilidad. |
+| Acceso, continuidad y soporte | 3 | 9 | Verificar permisos y ensayar recuperación de red, energía y respaldos. |
+
+La observación reportada sustenta los criterios de caja y cocina. Los
+tiempos, dispositivos y condiciones de carga se deben contrastar en el
+local. Los cortes y restauraciones se documentan como escenarios de
+prueba propuestos en el catálogo y el registro de riesgos.
+
 ## Advertencia sobre el estado del contenido
 
 El contenido de este documento se transcribe de dos insumos del proyecto:
@@ -281,7 +304,9 @@ El contenido de este documento se transcribe de dos insumos del proyecto:
    20 requisitos funcionales (RF-01 a RF-20) y 8 no funcionales
    (RNF-01 a RNF-08).
 
-No se ha inventado contenido de requisitos. No obstante:
+El documento general conserva el contenido de esos insumos. El catálogo
+priorizado independiente propone una selección y nueva redacción trazable
+a la educción; sus enunciados requieren validación. En el documento general:
 
 - **Todos los requisitos derivados son candidatos pendientes de validación**;
   ninguno constituye una línea base aprobada.
